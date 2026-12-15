@@ -34,9 +34,45 @@ interface AppShellProps {
 function AppShell({ calmMode, onToggleCalmMode }: AppShellProps) {
   useScrollEffects(calmMode);
   const tourRef = useRef<Driver | null>(null);
+  const calmModeRef = useRef(calmMode);
+  calmModeRef.current = calmMode;
 
   useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    let cancelled = false;
+    let secondRafId = 0;
+
+    const firstRafId = window.requestAnimationFrame(() => {
+      secondRafId = window.requestAnimationFrame(() => {
+        if (cancelled) {
+          return;
+        }
+        tourRef.current?.destroy();
+        const instance = createWalletTour({
+          calmMode: calmModeRef.current,
+          onCompleteOrDismiss: () => {
+            if (!cancelled) {
+              focusMainHeading();
+            }
+          },
+        });
+        tourRef.current = instance;
+        const steps = instance.getConfig().steps ?? [];
+        if (steps.length > 0) {
+          instance.drive(0);
+        }
+      });
+    });
+
     return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(firstRafId);
+      if (secondRafId) {
+        window.cancelAnimationFrame(secondRafId);
+      }
       tourRef.current?.destroy();
       tourRef.current = null;
     };

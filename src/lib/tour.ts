@@ -142,13 +142,19 @@ function getVisibleTourSteps(): DriveStep[] {
       return false;
     }
     const target = document.querySelector<HTMLElement>(step.element);
-    return target !== null && target.getClientRects().length > 0;
+    if (!target) {
+      return false;
+    }
+    const rect = target.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
   });
 }
 
 export function createWalletTour(options: WalletTourOptions = {}): Driver {
   const calmMotion = shouldDisableAnimation(options.calmMode);
   const activeSteps = getVisibleTourSteps();
+  const isCompactViewport =
+    typeof window !== 'undefined' && window.innerWidth <= 480;
 
   const config: Config = {
     steps: activeSteps,
@@ -163,7 +169,7 @@ export function createWalletTour(options: WalletTourOptions = {}): Driver {
     popoverClass: 'spedgrow-tour-popover',
     overlayColor: '#112A20',
     overlayOpacity: 0.45,
-    stagePadding: 8,
+    stagePadding: isCompactViewport ? 6 : 8,
     stageRadius: 16,
     onDestroyed: () => {
       options.onCompleteOrDismiss?.();
