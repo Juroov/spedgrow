@@ -20,37 +20,52 @@ function isMotionReduced(calmMode: boolean): boolean {
   return false;
 }
 
-function setScrollProgressWidth(percent: number): void {
+function updateScrollEffects(percent: number, scrollY: number): void {
   if (typeof document === 'undefined') {
     return;
   }
+
   const progressBar = document.getElementById('scrollProgress');
-  if (!progressBar) {
-    return;
+  if (progressBar) {
+    const ratio = Number.isFinite(percent)
+      ? Math.max(0, Math.min(1, percent / 100))
+      : 0;
+    progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
-  const clamped = Number.isFinite(percent)
-    ? Math.max(0, Math.min(100, percent))
-    : 0;
-  progressBar.style.width = `${clamped.toFixed(2)}%`;
+
+  const topbar = document.querySelector<HTMLElement>('.sg-topbar');
+  if (topbar) {
+    topbar.classList.toggle('is-scrolled', scrollY > 12);
+  }
 }
 
-function getWindowScrollPercent(): number {
+function getWindowScrollState(): { percent: number; scrollY: number } {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
-    return 0;
+    return { percent: 0, scrollY: 0 };
   }
+  const scrollY = window.scrollY;
   const scrollableHeight =
     document.documentElement.scrollHeight - window.innerHeight;
   if (scrollableHeight <= 0) {
-    return 0;
+    return { percent: 0, scrollY };
   }
-  return (window.scrollY / scrollableHeight) * 100;
+  return {
+    percent: (scrollY / scrollableHeight) * 100,
+    scrollY,
+  };
 }
 
 export function useScrollEffects(calmMode = false): void {
   const handleLenisScroll = useCallback(
-    (lenis: { limit: number; progress: number }) => {
+    (lenis: { limit: number; progress: number; scroll?: number }) => {
       const percent = lenis.limit > 0 ? lenis.progress * 100 : 0;
-      setScrollProgressWidth(percent);
+      const scrollY =
+        typeof lenis.scroll === 'number'
+          ? lenis.scroll
+          : typeof window !== 'undefined'
+            ? window.scrollY
+            : 0;
+      updateScrollEffects(percent, scrollY);
     },
     []
   );
@@ -63,7 +78,8 @@ export function useScrollEffects(calmMode = false): void {
     }
 
     const syncFromWindow = () => {
-      setScrollProgressWidth(getWindowScrollPercent());
+      const { percent, scrollY } = getWindowScrollState();
+      updateScrollEffects(percent, scrollY);
     };
 
     syncFromWindow();

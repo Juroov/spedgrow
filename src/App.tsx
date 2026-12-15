@@ -26,17 +26,10 @@ function focusMainHeading(): void {
 
 interface AppShellProps {
   calmMode: boolean;
-  lexendMode: boolean;
   onToggleCalmMode: () => void;
-  onToggleLexendMode: () => void;
 }
 
-function AppShell({
-  calmMode,
-  lexendMode,
-  onToggleCalmMode,
-  onToggleLexendMode,
-}: AppShellProps) {
+function AppShell({ calmMode, onToggleCalmMode }: AppShellProps) {
   useScrollEffects(calmMode);
   const tourRef = useRef<Driver | null>(null);
 
@@ -98,20 +91,18 @@ function AppShell({
       </a>
       <div id="scrollProgress" aria-hidden="true" />
       <Toaster
-        position="bottom-right"
-        offset={{ bottom: 16, right: 16 }}
+        position="bottom-left"
+        offset={{ bottom: 16, left: 16 }}
         theme="light"
         options={{
           roundness: 16,
-          fill: '#FFFFFF',
+          fill: '#133C2B',
         }}
       />
       <TopBar
         calmMode={calmMode}
-        lexendMode={lexendMode}
         onStartTour={handleStartTour}
         onToggleCalmMode={onToggleCalmMode}
-        onToggleLexendMode={onToggleLexendMode}
       />
       <GameArcade />
       <LearningPillarsBand calmMode={calmMode} />
@@ -121,19 +112,12 @@ function AppShell({
 
 export function App() {
   const [calmMode, setCalmMode] = useState(false);
-  const [lexendMode, setLexendMode] = useState(false);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.classList.toggle('calm-mode', calmMode);
     }
   }, [calmMode]);
-
-  useEffect(() => {
-    if (typeof document !== 'undefined') {
-      document.documentElement.classList.toggle('lexend-mode', lexendMode);
-    }
-  }, [lexendMode]);
 
   const handleToggleCalmMode = () => {
     const next = !calmMode;
@@ -149,20 +133,6 @@ export function App() {
     );
   };
 
-  const handleToggleLexendMode = () => {
-    const next = !lexendMode;
-    setLexendMode(next);
-    if (typeof document !== 'undefined') {
-      document.documentElement.classList.toggle('lexend-mode', next);
-    }
-    notifyModeChange(
-      next ? 'Lexend Font Enabled' : 'Nunito Font Restored',
-      next
-        ? 'Switched to Lexend with wider spacing for comfortable reading.'
-        : 'Restored the default SpedGrow reading font.'
-    );
-  };
-
   return (
     <ReactLenis
       root
@@ -175,9 +145,7 @@ export function App() {
     >
       <AppShell
         calmMode={calmMode}
-        lexendMode={lexendMode}
         onToggleCalmMode={handleToggleCalmMode}
-        onToggleLexendMode={handleToggleLexendMode}
       />
     </ReactLenis>
   );

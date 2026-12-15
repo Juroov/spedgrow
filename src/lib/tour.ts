@@ -13,17 +13,15 @@ export interface WalletTourOptions {
 const TOUR_STEPS: readonly DriveStep[] = [
   {
     popover: {
-      title: 'Welcome to Smart Wallet Choice!',
-      description:
-        'Explore 3 calm money games and everyday Singapore scenarios—from Mart shopping and counting change to sorting Needs vs. Wants and growing your Savings Sprout. No timers and no coin deductions!',
+      title: 'Welcome!',
+      description: 'Play 3 calm money games. No timers or coin deductions.',
     },
   },
   {
     element: '#tour-game-switcher',
     popover: {
-      title: 'Choose From 3 Calm Games',
-      description:
-        'Switch anytime between Mart & Counter (4 scenarios), Needs vs. Wants (2 packs), and Savings Sprout (2 goals).',
+      title: 'Switch Games',
+      description: 'Pick Mart, Needs / Wants, or Savings anytime.',
       side: 'bottom',
       align: 'center',
     },
@@ -31,9 +29,8 @@ const TOUR_STEPS: readonly DriveStep[] = [
   {
     element: '#tour-scenarios',
     popover: {
-      title: 'Switch Everyday Scenarios',
-      description:
-        'Pick a scenario pill like School Mart, Food Court, MRT Commute, or Savings Plan—completed ones earn a checkmark.',
+      title: 'Scenarios',
+      description: 'Tap any scenario pill to switch trips or goals.',
       side: 'bottom',
       align: 'center',
     },
@@ -41,9 +38,8 @@ const TOUR_STEPS: readonly DriveStep[] = [
   {
     element: '#tour-game-summary',
     popover: {
-      title: 'Your Wallet & Progress',
-      description:
-        'See your smiling coin balance and step progress. Take all the time you need.',
+      title: 'Wallet & Steps',
+      description: 'Track your coins and step dots as you play.',
       side: 'bottom',
       align: 'center',
     },
@@ -51,9 +47,8 @@ const TOUR_STEPS: readonly DriveStep[] = [
   {
     element: '#tour-game-work',
     popover: {
-      title: 'Hands-On Play Area',
-      description:
-        'Tap shelf items, gold play coins, sorting groups, or helper routines right here to practise real-world money choices.',
+      title: 'Tap to Play',
+      description: 'Tap items, coins, or tasks here to play.',
       side: 'top',
       align: 'center',
     },
@@ -61,9 +56,8 @@ const TOUR_STEPS: readonly DriveStep[] = [
   {
     element: '#tour-game-feedback',
     popover: {
-      title: 'Calm Guidance Card',
-      description:
-        'Helpful hints, celebrations, and repeated instructions appear right here whenever you need a hand.',
+      title: 'Helpful Hints',
+      description: 'Calm tips and celebrations appear in this box.',
       side: 'top',
       align: 'center',
     },
@@ -71,9 +65,8 @@ const TOUR_STEPS: readonly DriveStep[] = [
   {
     element: '#tour-controls-bar',
     popover: {
-      title: 'Calm Mode & Reading Font',
-      description:
-        'Turn on Calm Mode to pause motion, switch to the Lexend font for easier reading, or replay this tour anytime.',
+      title: 'Tour & Calm Mode',
+      description: 'Pause motion or replay this tour anytime.',
       side: 'bottom',
       align: 'end',
     },

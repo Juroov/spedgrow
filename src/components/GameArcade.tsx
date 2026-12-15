@@ -1,6 +1,5 @@
 import { type ReactNode, useState } from 'react';
 import {
-  LuGamepad2,
   LuPiggyBank,
   LuScale,
   LuShoppingBasket,
@@ -24,23 +23,23 @@ interface ArcadeGameMeta {
 const ARCADE_GAMES: readonly ArcadeGameMeta[] = [
   {
     id: 'mart',
-    label: 'Mart & Counter',
-    countLabel: '4 Scenarios',
-    description: 'Shop within budget, pay with coins, and check your change.',
+    label: 'Mart',
+    countLabel: '4',
+    description: 'Shop, pay, and count change.',
     icon: <LuShoppingBasket aria-hidden="true" size={18} />,
   },
   {
     id: 'needs-wants',
-    label: 'Needs vs. Wants',
-    countLabel: '2 Packs',
-    description: 'Practise sorting everyday needs from fun extras.',
+    label: 'Needs / Wants',
+    countLabel: '2',
+    description: 'Sort daily needs from wants.',
     icon: <LuScale aria-hidden="true" size={18} />,
   },
   {
     id: 'savings',
-    label: 'Savings Sprout',
-    countLabel: '2 Goals',
-    description: 'Complete helper routines and grow your coin sprout goal.',
+    label: 'Savings',
+    countLabel: '2',
+    description: 'Earn coins to grow your sprout.',
     icon: <LuPiggyBank aria-hidden="true" size={18} />,
   },
 ];
@@ -60,11 +59,6 @@ export function GameArcade() {
     <main id="wallet-game-main" className="arcade-main">
       <div className="arcade-switcher-bar">
         <div className="arcade-switcher-inner">
-          <span className="arcade-switcher-label">
-            <LuGamepad2 aria-hidden="true" size={18} />
-            <span>Choose a Game</span>
-          </span>
-
           <div
             id="tour-game-switcher"
             className="arcade-tabs"
@@ -77,13 +71,16 @@ export function GameArcade() {
                 <button
                   key={game.id}
                   type="button"
+                  aria-label={`${game.label}, ${game.countLabel} games`}
                   aria-pressed={isSelected}
                   className="arcade-tab pressable"
                   onClick={() => handleSelectGame(game)}
                 >
                   {game.icon}
                   <span>{game.label}</span>
-                  <span className="arcade-tab-count">{game.countLabel}</span>
+                  <span className="arcade-tab-count tabular" aria-hidden="true">
+                    {game.countLabel}
+                  </span>
                 </button>
               );
             })}
@@ -91,9 +88,11 @@ export function GameArcade() {
         </div>
       </div>
 
-      {activeGame === 'mart' && <MartTripGame />}
-      {activeGame === 'needs-wants' && <NeedsWantsGame />}
-      {activeGame === 'savings' && <SavingsPlannerGame />}
+      <div key={activeGame} className="sg-stage-enter">
+        {activeGame === 'mart' && <MartTripGame />}
+        {activeGame === 'needs-wants' && <NeedsWantsGame />}
+        {activeGame === 'savings' && <SavingsPlannerGame />}
+      </div>
     </main>
   );
 }

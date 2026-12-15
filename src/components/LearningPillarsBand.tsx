@@ -24,31 +24,27 @@ interface LearningPillar {
 const LEARNING_PILLARS: readonly LearningPillar[] = [
   {
     number: '01',
-    title: 'Real-World First',
-    description:
-      'Every lesson mirrors everyday Singapore spaces—supermarkets, food courts, classrooms, homes, and community transit hubs.',
-    icon: <LuShoppingBag aria-hidden="true" size={22} />,
+    title: 'Real Places',
+    description: 'Mart, hawker & MRT',
+    icon: <LuShoppingBag aria-hidden="true" size={26} />,
   },
   {
     number: '02',
-    title: 'Play With Purpose',
-    description:
-      'Interactive games and hands-on props build genuine confidence, sound decision-making, and practical independence.',
-    icon: <LuGamepad2 aria-hidden="true" size={22} />,
+    title: 'Hands-On Play',
+    description: 'Tap coins & sort',
+    icon: <LuGamepad2 aria-hidden="true" size={26} />,
   },
   {
     number: '03',
-    title: 'Step-by-Step Support',
-    description:
-      'Clear visual prompts, guided routines, calm repetition, and manageable task breakdowns reduce cognitive overwhelm.',
-    icon: <LuListChecks aria-hidden="true" size={22} />,
+    title: 'Step by Step',
+    description: 'One calm move',
+    icon: <LuListChecks aria-hidden="true" size={26} />,
   },
   {
     number: '04',
-    title: 'Built for Diverse Learners',
-    description:
-      'Flexibly adaptable for neurotypical classrooms, SPED schools, caregiver groups, and community organisations.',
-    icon: <LuUsers aria-hidden="true" size={22} />,
+    title: 'Every Learner',
+    description: 'Accessible & clear',
+    icon: <LuUsers aria-hidden="true" size={26} />,
   },
 ];
 
@@ -89,30 +85,23 @@ export function LearningPillarsBand({ calmMode }: LearningPillarsBandProps) {
       >
         <div className="sg-shell-wrap">
           <div className="sg-band-header reveal" data-reveal="">
-            <span className="sg-band-label">Our Approach</span>
             <div>
-              <h2>Calm, practical learning built for real life.</h2>
-              <p>
-                We partner with families, educators, and communities across
-                Singapore to make financial skills approachable, repeatable, and
-                joyful.
-              </p>
+              <h2>Built for everyday life</h2>
             </div>
           </div>
 
-          <div className="sg-pillars-grid">
+          <div className="sg-pillars-ledger">
             {LEARNING_PILLARS.map((pillar) => (
               <article
                 key={pillar.number}
-                className="sg-pillar-card reveal"
+                className="sg-pillar-entry reveal"
                 data-reveal=""
               >
-                <div className="sg-pillar-top">
-                  <span className="sg-pillar-num tabular">{pillar.number}</span>
-                  <span className="sg-pillar-icon">{pillar.icon}</span>
+                <span className="sg-pillar-icon">{pillar.icon}</span>
+                <div className="sg-pillar-copy">
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.description}</p>
                 </div>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.description}</p>
               </article>
             ))}
           </div>
@@ -126,18 +115,18 @@ export function LearningPillarsBand({ calmMode }: LearningPillarsBandProps) {
               <SpedGrowLogo className="sg-footer-logo" />
             </span>
             <p className="sg-footer-summary">
-              <strong>Budding Life — Smart Wallet Choice</strong> · Calm
-              everyday financial independence by SpedGrow Singapore.
+              <strong>Budding Life</strong> · SpedGrow Singapore
             </p>
           </div>
 
           <button
             type="button"
             className="sg-back-top-btn pressable"
+            aria-label="Back to top"
             onClick={handleBackToTop}
           >
-            <LuArrowUp aria-hidden="true" className="sg-btn-icon" />
-            <span>Back to Top</span>
+            <LuArrowUp aria-hidden="true" className="sg-btn-icon sg-icon-arrow" />
+            <span>Top</span>
           </button>
         </div>
       </footer>

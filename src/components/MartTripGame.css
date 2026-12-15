@@ -6,36 +6,19 @@
 }
 
 .mart-cover {
-  max-width: 1180px;
+  max-width: 1120px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 
 .mart-intro {
-  padding: 2rem 1rem;
+  padding: 1.75rem 24px;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  justify-content: space-between;
+  gap: 1.35rem;
+  justify-content: flex-start;
   min-width: 0;
-}
-
-.mart-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-display, system-ui, sans-serif);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--sg-sprout, #147248);
-  background-color: var(--sg-mint, #e8f5ee);
-  border: 1px solid var(--rule-light, rgba(19, 60, 43, 0.12));
-  border-radius: var(--r-pill, 999px);
-  padding: 0.3rem 0.85rem;
-  margin-bottom: 0.85rem;
 }
 
 .mart-intro-title {
@@ -62,9 +45,8 @@
   gap: 0.875rem;
   padding: 0.75rem 1rem;
   background-color: var(--sg-mint, #e8f5ee);
-  border: var(--border-ink, 2px solid #112a20);
+  border: 1.5px solid var(--sg-sprout, #147248);
   border-radius: 18px;
-  box-shadow: var(--shadow-tactile-sm, 3px 3px 0 #112a20);
 }
 
 .mart-sprout-svg {
@@ -92,43 +74,6 @@
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--sg-ink, #112a20);
-}
-
-.mart-facts {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--rule-light, rgba(19, 60, 43, 0.12));
-}
-
-.mart-fact-item {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
-  gap: 0.75rem;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--rule-light, rgba(19, 60, 43, 0.12));
-  color: var(--sg-moss, #4b5b53);
-  font-size: 0.95rem;
-  align-items: start;
-}
-
-.mart-fact-icon {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 10px;
-  background-color: var(--sg-mint, #e8f5ee);
-  border: 1px solid var(--rule-light, rgba(19, 60, 43, 0.12));
-  color: var(--sg-forest, #133c2b);
-  display: grid;
-  place-items: center;
-}
-
-.mart-fact-item strong {
-  display: block;
-  color: var(--sg-ink, #112a20);
-  font-family: var(--font-display, system-ui, sans-serif);
-  font-weight: 600;
-  font-size: 1.05rem;
 }
 
 .mart-stage {
@@ -246,8 +191,10 @@
   overflow-wrap: anywhere;
 }
 
-.mart-btn:hover:not(:disabled) {
-  box-shadow: var(--shadow-tactile-md, 4px 4px 0 #112a20);
+@media (hover: hover) and (pointer: fine) {
+  .mart-btn:hover:not(:disabled) {
+    box-shadow: var(--shadow-tactile-md, 4px 4px 0 #112a20);
+  }
 }
 
 .mart-btn:active:not(:disabled) {
@@ -270,8 +217,10 @@
   width: 100%;
 }
 
-.mart-opt:hover:not(:disabled) {
-  background-color: #ffd05b;
+@media (hover: hover) and (pointer: fine) {
+  .mart-opt:hover:not(:disabled) {
+    background-color: #ffd05b;
+  }
 }
 
 .mart-shelf {
@@ -292,9 +241,11 @@
   color: var(--sg-ink, #112a20);
 }
 
-.mart-item:hover:not(:disabled) {
-  background-color: var(--sg-mint, #e8f5ee);
-  border-color: var(--sg-forest, #133c2b);
+@media (hover: hover) and (pointer: fine) {
+  .mart-item:hover:not(:disabled) {
+    background-color: var(--sg-mint, #e8f5ee);
+    border-color: var(--sg-forest, #133c2b);
+  }
 }
 
 .mart-item[aria-pressed='true'] {
@@ -381,7 +332,11 @@
 
 .mart-meter-fill {
   display: block;
+  width: 100%;
   height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
   background-color: var(--sg-forest, #133c2b);
   border-radius: var(--r-pill, 999px);
 }
@@ -412,8 +367,10 @@
   padding: 0;
 }
 
-.mart-coin-btn:hover:not(:disabled) {
-  background-color: #ffd05b;
+@media (hover: hover) and (pointer: fine) {
+  .mart-coin-btn:hover:not(:disabled) {
+    background-color: #ffd05b;
+  }
 }
 
 .mart-coin-btn:disabled {
@@ -514,8 +471,7 @@
   margin: 0.95rem 0;
   padding: 0.85rem 0.95rem;
   border-radius: 16px;
-  border: var(--border-ink, 2px solid #112a20);
-  box-shadow: var(--shadow-tactile-sm, 3px 3px 0 #112a20);
+  border: 1.5px solid var(--sg-ink, #112a20);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -612,8 +568,10 @@
   font-family: var(--font-display, system-ui, sans-serif);
 }
 
-.mart-ghost:hover:not(:disabled) {
-  background-color: var(--sg-linen, #f2ede4);
+@media (hover: hover) and (pointer: fine) {
+  .mart-ghost:hover:not(:disabled) {
+    background-color: var(--sg-linen, #f2ede4);
+  }
 }
 
 .mart-done-emblem {
@@ -682,43 +640,82 @@
   .mart-shelf {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .mart-shelf > .mart-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .mart-intro {
+    padding: 1.5rem 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mart-intro {
+    padding: 1.25rem 12px;
+  }
 }
 
 @media (min-width: 56rem) {
   .mart-cover {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    min-height: 36rem;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: 2.25rem;
+    padding: 2rem 24px 2.5rem;
+    align-items: start;
   }
 
   .mart-intro {
-    padding: 3.5rem 2.75rem 2.75rem 2rem;
+    padding: 0.5rem 0;
   }
 
   .mart-stage {
-    padding: 3rem 2rem;
+    padding: 1.75rem;
+    border-radius: 28px;
     align-items: center;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mart-btn,
-  .mart-meter-fill {
-    transition: transform 0.18s var(--ease-ui, cubic-bezier(0.22, 1, 0.36, 1)),
-      background-color 0.2s ease, border-color 0.2s ease,
-      width 0.45s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+  html:not(.calm-mode) .mart-btn {
+    transition:
+      transform 180ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      box-shadow 180ms var(--ease-out);
   }
 
-  .mart-balance.is-bump {
-    animation: mart-balance-bump 0.6s
-      var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+  html:not(.calm-mode) .mart-btn:active:not(:disabled) {
+    transition-duration: 90ms;
+  }
+
+  html:not(.calm-mode) .mart-meter-fill {
+    transition:
+      transform 280ms var(--ease-out),
+      background-color 180ms var(--ease-out);
+  }
+
+  html:not(.calm-mode) .mart-dot {
+    transition:
+      background-color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out);
+  }
+
+  html:not(.calm-mode) .mart-balance.is-bump {
+    animation: mart-balance-bump 280ms var(--ease-out);
   }
 
   @keyframes mart-balance-bump {
     0% {
       transform: scale(1);
     }
-    40% {
-      transform: scale(1.09);
+    45% {
+      transform: scale(1.07);
     }
     100% {
       transform: scale(1);

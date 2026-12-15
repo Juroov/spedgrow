@@ -12,18 +12,14 @@ import {
   LuBookOpen,
   LuCheck,
   LuCircleCheck,
-  LuClock,
-  LuKeyboard,
   LuLeaf,
   LuLightbulb,
   LuPackage,
   LuPawPrint,
-  LuPiggyBank,
   LuRecycle,
   LuRotateCcw,
   LuShirt,
   LuSparkles,
-  LuSprout,
   LuTarget,
   LuTrophy,
   LuUtensils,
@@ -353,13 +349,17 @@ function SavingsSession({
         aria-atomic="true"
         className="mart-feedback-text"
       >
-        {state.feedback ? state.feedback.text : ''}
+        {state.feedback ? (
+          <span key={state.feedback.text} className="sg-msg-enter">
+            {state.feedback.text}
+          </span>
+        ) : (
+          ''
+        )}
       </div>
 
       {!state.feedback && (
-        <p className="mart-feedback-idle">
-          Complete helper routines or choose a saving plan above to grow your sprout.
-        </p>
+        <p className="mart-feedback-idle">Tap a task above to earn.</p>
       )}
     </div>
   );
@@ -430,10 +430,6 @@ function SavingsSession({
       <div className="mart-cover">
         <div className="mart-intro">
           <div>
-            <span className="mart-kicker">
-              <LuPiggyBank aria-hidden="true" />
-              <span>Budding Life · Savings Sprout</span>
-            </span>
             <h1 id="savings-game-title" className="mart-intro-title">
               {config.title}
             </h1>
@@ -473,7 +469,7 @@ function SavingsSession({
             })}
           </div>
 
-          <div id="tour-sprout" className="mart-sprout-card">
+          <div id="tour-sprout" className="mart-sprout-card mart-sprout-stage">
             <SavingsSproutSvg
               balance={state.walletBalance}
               startingBalance={config.startingBalance}
@@ -488,42 +484,12 @@ function SavingsSession({
               </p>
             </div>
           </div>
-
-          <ul className="mart-facts">
-            <li className="mart-fact-item">
-              <span className="mart-fact-icon" aria-hidden="true">
-                <LuClock aria-hidden="true" size={18} />
-              </span>
-              <span>
-                <strong>Step-by-step progress</strong>
-                Small everyday routines add up steadily toward big goals.
-              </span>
-            </li>
-            <li className="mart-fact-item">
-              <span className="mart-fact-icon" aria-hidden="true">
-                <LuSprout aria-hidden="true" size={18} />
-              </span>
-              <span>
-                <strong>Visual sprout growth</strong>
-                Watch your coin sprout bloom taller with every helper task.
-              </span>
-            </li>
-            <li className="mart-fact-item">
-              <span className="mart-fact-icon" aria-hidden="true">
-                <LuKeyboard aria-hidden="true" size={18} />
-              </span>
-              <span>
-                <strong>Keyboard friendly</strong>
-                Every routine and allowance choice works with Tab, Enter, or Space.
-              </span>
-            </li>
-          </ul>
         </div>
 
         <div className="mart-stage">
           <div className="mart-card">
             {!state.isComplete ? (
-              <div>
+              <div key="active" className="sg-stage-enter">
                 <header id="tour-game-summary" className="mart-top">
                   <p
                     className={`mart-balance tabular${
@@ -560,7 +526,7 @@ function SavingsSession({
                   tabIndex={-1}
                   className="mart-prompt"
                 >
-                  {`Grow your sprout to ${coinWord(config.goalAmount)}`}
+                  {`Reach ${coinWord(config.goalAmount)}`}
                 </h2>
 
                 <div id="tour-game-work">
@@ -586,7 +552,12 @@ function SavingsSession({
                     >
                       <i
                         className="mart-meter-fill"
-                        style={{ width: `${progressPercent}%` }}
+                        style={{
+                          transform: `scaleX(${Math.max(
+                            0,
+                            Math.min(1, progressPercent / 100)
+                          ).toFixed(4)})`,
+                        }}
                       />
                     </div>
                   </div>
@@ -617,7 +588,6 @@ function SavingsSession({
                             </span>
                             <span className="sg-task-text">
                               <span className="sg-task-label">{task.label}</span>
-                              <span className="sg-task-note">{task.note}</span>
                             </span>
                           </div>
                           <span className="sg-reward-pill tabular">
@@ -676,23 +646,28 @@ function SavingsSession({
                   <button
                     type="button"
                     className="mart-btn mart-ghost pressable"
+                    aria-label="Repeat instruction"
                     onClick={handleRepeatInstruction}
                   >
                     <LuVolume2 aria-hidden="true" size={17} />
-                    <span>Repeat Instruction</span>
+                    <span>Repeat</span>
                   </button>
                   <button
                     type="button"
                     className="mart-btn mart-ghost pressable"
                     onClick={handleReset}
                   >
-                    <LuRotateCcw aria-hidden="true" size={17} />
+                    <LuRotateCcw
+                      aria-hidden="true"
+                      className="sg-icon-spin"
+                      size={17}
+                    />
                     <span>Try Again</span>
                   </button>
                 </div>
               </div>
             ) : (
-              <div>
+              <div key="complete" className="sg-stage-enter">
                 <div className="mart-done-emblem">
                   <CelebrationEmblemSvg />
                 </div>
@@ -733,7 +708,11 @@ function SavingsSession({
                       onClick={onNextGoal}
                     >
                       <span>Next Goal</span>
-                      <LuArrowRight aria-hidden="true" size={18} />
+                      <LuArrowRight
+                        aria-hidden="true"
+                        className="sg-icon-arrow"
+                        size={18}
+                      />
                     </button>
                   )}
                   <button
@@ -741,7 +720,11 @@ function SavingsSession({
                     className="mart-btn mart-ghost pressable"
                     onClick={handleReset}
                   >
-                    <LuRotateCcw aria-hidden="true" size={18} />
+                    <LuRotateCcw
+                      aria-hidden="true"
+                      className="sg-icon-spin"
+                      size={18}
+                    />
                     <span>Try Again</span>
                   </button>
                 </div>

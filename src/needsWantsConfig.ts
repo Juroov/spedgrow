@@ -89,152 +89,128 @@ export const needsWantsPacks: readonly NeedsWantsPack[] = [
   {
     id: 'school-home',
     shortLabel: 'School & Home',
-    title: 'Needs vs. Wants Sorter',
-    lede: 'Sort everyday items into Needs (things you use to stay well and ready for school) or Wants (fun extras). Earn 5 coins for each smart sort.',
+    title: 'Needs vs. Wants',
+    lede: 'Sort daily needs from fun extras.',
     startingBalance: 20,
     rewardPerItem: 5,
     items: [
       {
         id: 'nw-uniform',
         name: 'Clean school shirt',
-        hint: 'Worn every day for class',
+        hint: 'Daily school wear',
         category: 'need',
         icon: 'shirt',
-        guidanceText:
-          'Think about daily school routines: you rely on a clean shirt for class. Try the other group.',
-        successText:
-          'Smart sort! Everyday school clothes are a helpful need.',
+        guidanceText: 'You rely on a clean shirt for class. Try the other group.',
+        successText: 'Smart sort! School clothes are a daily need.',
       },
       {
         id: 'nw-stickers',
         name: 'Glitter sticker book',
-        hint: 'Fun to collect with friends',
+        hint: 'Fun stickers',
         category: 'want',
         icon: 'sparkles',
-        guidanceText:
-          'Stickers are joyful to collect, yet you can get through school without them. Try the other group.',
-        successText:
-          'Nice thinking! Stickers are a fun want for after your needs are met.',
+        guidanceText: 'Stickers are fun, not needed for class. Try the other group.',
+        successText: 'Nice! Stickers are a fun extra want.',
       },
       {
         id: 'nw-water',
         name: 'Refillable water bottle',
-        hint: 'Keeps you hydrated all day',
+        hint: 'Daily hydration',
         category: 'need',
         icon: 'water',
-        guidanceText:
-          'Staying hydrated keeps you healthy and focused at school. Try the other group.',
-        successText:
-          'Spot on! Drinking water throughout the day is an essential need.',
+        guidanceText: 'Water keeps you healthy all day. Try the other group.',
+        successText: 'Spot on! Drinking water is an everyday need.',
       },
       {
         id: 'nw-keychain',
         name: 'Sparkly bag keychain',
-        hint: 'Cute decoration for your backpack',
+        hint: 'Bag charm',
         category: 'want',
         icon: 'keychain',
-        guidanceText:
-          'Your backpack works great even without a decoration. Try the other group.',
-        successText:
-          'Great call! Backpack charms are a cheerful want.',
+        guidanceText: 'Your bag works well without a charm. Try the other group.',
+        successText: 'Great call! Bag charms are a cheerful want.',
       },
       {
         id: 'nw-bus',
         name: 'School bus fare',
-        hint: 'Helps you travel safely to class',
+        hint: 'Travel to class',
         category: 'need',
         icon: 'bus',
-        guidanceText:
-          'Getting to and from school safely is part of your daily routine. Try the other group.',
-        successText:
-          'Well sorted! Travel fare to get to school is a practical need.',
+        guidanceText: 'Safe travel to school is a daily need. Try the other group.',
+        successText: 'Well sorted! Bus fare is a practical need.',
       },
       {
         id: 'nw-candy',
         name: 'Rainbow lollipop',
-        hint: 'Sweet snack treat for later',
+        hint: 'Sweet treat',
         category: 'want',
         icon: 'candy',
-        guidanceText:
-          'A sweet treat is nice once in a while, not something your day depends on. Try the other group.',
-        successText:
-          'Awesome! Treats are a want you can plan for after essentials.',
+        guidanceText: 'Candy is a treat rather than a need. Try the other group.',
+        successText: 'Awesome! Treats are an optional want.',
       },
     ],
   },
   {
     id: 'family-outing',
     shortLabel: 'Family Outing',
-    title: 'Needs vs. Wants — Weekend Outing',
-    lede: 'Plan a calm family day out in Singapore. Decide which items are everyday needs and which are optional extras.',
+    title: 'Weekend Outing',
+    lede: 'Sort outing needs from fun extras.',
     startingBalance: 25,
     rewardPerItem: 5,
     items: [
       {
         id: 'fo-umbrella',
         name: 'Foldable umbrella',
-        hint: 'Keeps you dry in sudden rain',
+        hint: 'Rain cover',
         category: 'need',
         icon: 'umbrella',
-        guidanceText:
-          'Sudden tropical showers happen often, so staying dry protects your health. Try the other group.',
-        successText:
-          'Smart sort! An umbrella keeps you safe and dry when weather shifts.',
+        guidanceText: 'Staying dry protects your health in rain. Try the other group.',
+        successText: 'Smart sort! An umbrella keeps you safe and dry.',
       },
       {
         id: 'fo-icecream',
         name: 'Double-scoop ice cream',
-        hint: 'Cool dessert after lunch',
+        hint: 'Sweet dessert',
         category: 'want',
         icon: 'icecream',
-        guidanceText:
-          'Dessert is a yummy bonus after a meal rather than an essential. Try the other group.',
-        successText:
-          'Great thinking! Ice cream is a fun treat when your budget has room.',
+        guidanceText: 'Ice cream is a sweet treat, not essential. Try the other group.',
+        successText: 'Great thinking! Dessert is a fun extra want.',
       },
       {
         id: 'fo-meal',
         name: 'Warm rice & veggies',
-        hint: 'Nutritious lunch for energy',
+        hint: 'Energy lunch',
         category: 'need',
         icon: 'meal',
-        guidanceText:
-          'Balanced food fuels your body for learning and walking around. Try the other group.',
-        successText:
-          'Right on! A nourishing meal is an everyday need.',
+        guidanceText: 'Nourishing food fuels your body all day. Try the other group.',
+        successText: 'Right on! A nourishing meal is an everyday need.',
       },
       {
         id: 'fo-star',
         name: 'Light-up star wand',
-        hint: 'Glowing toy from the gift shop',
+        hint: 'Glowing toy',
         category: 'want',
         icon: 'star',
-        guidanceText:
-          'Glowing toys are exciting to look at, yet you can enjoy the trip without buying one. Try the other group.',
-        successText:
-          'Nice sort! Souvenir toys are an optional want.',
+        guidanceText: 'Glowing toys are optional extras. Try the other group.',
+        successText: 'Nice sort! Souvenir toys are a want.',
       },
       {
         id: 'fo-sun',
         name: 'Sunscreen lotion',
-        hint: 'Protects skin outdoors',
+        hint: 'Sun care',
         category: 'need',
         icon: 'sun',
-        guidanceText:
-          'Protecting your skin in bright sunshine helps keep you well outdoors. Try the other group.',
-        successText:
-          'Good eye! Sun protection cares for your health outdoors.',
+        guidanceText: 'Sunscreen protects your skin outdoors. Try the other group.',
+        successText: 'Good eye! Sun care protects your health.',
       },
       {
         id: 'fo-plush',
         name: 'Mini souvenir plush',
-        hint: 'Soft keepsake from the park',
+        hint: 'Park keepsake',
         category: 'want',
         icon: 'heart',
-        guidanceText:
-          'A souvenir plush is sweet to have, not something you require for the trip. Try the other group.',
-        successText:
-          'Well done! Keepsakes are a want you can save toward.',
+        guidanceText: 'Plushies are cute keepsakes, not required. Try the other group.',
+        successText: 'Well done! Keepsakes are an optional want.',
       },
     ],
   },

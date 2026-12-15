@@ -14,24 +14,14 @@
 }
 
 .arcade-switcher-inner {
-  max-width: 1180px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.65rem 1rem;
-}
-
-.arcade-switcher-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-display, system-ui, sans-serif);
-  font-weight: 700;
-  font-size: 0.9375rem;
-  color: var(--sg-forest, #133c2b);
 }
 
 .arcade-tabs {
@@ -59,9 +49,11 @@
   box-shadow: var(--shadow-tactile-xs, 2px 2px 0 #112a20);
 }
 
-.arcade-tab:hover {
-  background-color: var(--sg-mint, #e8f5ee);
-  box-shadow: var(--shadow-tactile-sm, 3px 3px 0 #112a20);
+@media (hover: hover) and (pointer: fine) {
+  .arcade-tab:hover {
+    background-color: var(--sg-mint, #e8f5ee);
+    box-shadow: var(--shadow-tactile-sm, 3px 3px 0 #112a20);
+  }
 }
 
 .arcade-tab:active {
@@ -89,18 +81,20 @@
    SCENARIO / PACK / GOAL PILL BAR
    ========================================================================== */
 .sg-scenario-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
 }
 
 .sg-scenario-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  width: 100%;
+  gap: 0.45rem;
   min-width: 48px;
   min-height: 48px;
-  padding: 0.45rem 0.85rem;
+  padding: 0.5rem 0.85rem;
   border: var(--border-ink, 2px solid #112a20);
   border-radius: var(--r-pill, 999px);
   background-color: var(--sg-surface, #ffffff);
@@ -111,9 +105,11 @@
   box-shadow: var(--shadow-tactile-xs, 2px 2px 0 #112a20);
 }
 
-.sg-scenario-pill:hover {
-  background-color: var(--sg-mint, #e8f5ee);
-  box-shadow: var(--shadow-tactile-sm, 3px 3px 0 #112a20);
+@media (hover: hover) and (pointer: fine) {
+  .sg-scenario-pill:hover {
+    background-color: var(--sg-mint, #e8f5ee);
+    box-shadow: var(--shadow-tactile-sm, 3px 3px 0 #112a20);
+  }
 }
 
 .sg-scenario-pill:active {
@@ -155,8 +151,7 @@
   margin-bottom: 0.9rem;
   border-radius: 16px;
   background-color: var(--sg-linen, #f2ede4);
-  border: var(--border-ink, 2px solid #112a20);
-  box-shadow: var(--shadow-tactile-xs, 2px 2px 0 #112a20);
+  border: 1.5px solid rgba(17, 42, 32, 0.18);
 }
 
 .nw-item-icon {
@@ -260,7 +255,7 @@
   margin-bottom: 0.9rem;
   border-radius: 14px;
   background-color: var(--sg-mint, #e8f5ee);
-  border: var(--border-ink, 2px solid #112a20);
+  border: 1.5px solid var(--sg-sprout, #147248);
 }
 
 .sg-goal-head {
@@ -360,7 +355,7 @@
   padding: 0.85rem;
   border-radius: 16px;
   background-color: var(--sg-linen, #f2ede4);
-  border: var(--border-ink, 2px solid #112a20);
+  border: 1.5px solid rgba(17, 42, 32, 0.16);
 }
 
 .sg-bonus-prompt {
@@ -407,6 +402,12 @@
   }
 }
 
+@media (max-width: 560px) {
+  .arcade-switcher-inner {
+    padding: 0.65rem 16px;
+  }
+}
+
 @media (max-width: 480px) {
   .arcade-switcher-inner {
     flex-direction: column;
@@ -415,5 +416,15 @@
 
   .arcade-tab {
     flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .arcade-switcher-inner {
+    padding: 0.55rem 12px;
+  }
+
+  .sg-scenario-bar {
+    grid-template-columns: 1fr;
   }
 }

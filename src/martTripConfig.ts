@@ -143,28 +143,22 @@ export function validateMartTripConfig(config: MartTripConfig): string[] {
 }
 
 const SHARED_PROMPTS: MartTripConfig['prompts'] = {
-  basket: (listText, budget) =>
-    `Fill your basket with ${listText}. Stay within ${budget} coins.`,
-  pay: (total) =>
-    `Pay at the counter. Your total is ${total} coins. Tap coins to hand them over.`,
-  change: (paid, total) =>
-    `You handed over ${paid} coins for ${total} coins. How many coins come back?`,
+  basket: (listText, budget) => `Pick ${listText} (max ${budget} coins).`,
+  pay: (total) => `Total: ${total} coins. Tap coins to pay.`,
+  change: (paid, total) => `Paid ${paid} for ${total}. How much change?`,
 };
 
 const SHARED_TEXT: MartTripConfig['text'] = {
-  missingNeeds: 'Check your list. What else do you need?',
-  overBudget: (budget) =>
-    `That is over your ${budget} coin budget. Put one item back.`,
-  basketReady: (total) =>
-    `Nice! Your basket fits the budget. The total is ${total} coins.`,
-  shortPayment: (total) => `Add a few more coins to reach ${total}.`,
-  walletCap: 'That is every coin in your wallet.',
-  paidCounter: 'Thank you! Now check your change.',
-  changeHint: (total, paid) =>
-    `Count up from ${total} to ${paid}. How many coins is that?`,
-  payLabel: 'Paid at the counter',
+  missingNeeds: 'Check your list for needed items.',
+  overBudget: (budget) => `Over ${budget} coins. Tap an item to put back.`,
+  basketReady: (total) => `Fits budget! Total is ${total} coins.`,
+  shortPayment: (total) => `Add coins to reach ${total}.`,
+  walletCap: 'Wallet limit reached.',
+  paidCounter: 'Paid! Now check your change.',
+  changeHint: (total, paid) => `Count from ${total} up to ${paid}.`,
+  payLabel: 'Paid at counter',
   changeLabel: 'Change back',
-  doneSummary: 'Great! You shopped, paid, and checked your change.',
+  doneSummary: 'Shopped, paid, and counted change!',
 };
 
 export const martTripScenarios: readonly MartTripConfig[] = [
@@ -172,8 +166,8 @@ export const martTripScenarios: readonly MartTripConfig[] = [
     id: 'school-mart',
     shortLabel: 'School Mart',
     scenarioIcon: 'mart',
-    title: 'Smart Wallet Choice',
-    lede: 'Take a Mart trip with your play-coin wallet. Shop for school supplies, pay at the counter, and check your change. Take all the time you need.',
+    title: 'School Mart',
+    lede: 'Shop school items, pay, and check change.',
     startingBalance: 50,
     budget: 20,
     needs: ['notebook', 'pencil'],
@@ -223,8 +217,8 @@ export const martTripScenarios: readonly MartTripConfig[] = [
     id: 'food-court',
     shortLabel: 'Food Court',
     scenarioIcon: 'lunch',
-    title: 'Smart Wallet Choice — Food Court',
-    lede: 'Practise choosing a balanced hawker meal and drink within your lunch budget, paying with coins, and counting change.',
+    title: 'Food Court',
+    lede: 'Pick lunch on budget and count change.',
     startingBalance: 45,
     budget: 18,
     needs: ['meal', 'water'],
@@ -274,8 +268,8 @@ export const martTripScenarios: readonly MartTripConfig[] = [
     id: 'transit-trip',
     shortLabel: 'MRT Commute',
     scenarioIcon: 'transit',
-    title: 'Smart Wallet Choice — MRT Commute',
-    lede: 'Get ready for a safe bus and MRT journey. Pick your travel essentials first, stay on budget, and check your counter change.',
+    title: 'MRT Commute',
+    lede: 'Get travel essentials and check change.',
     startingBalance: 50,
     budget: 20,
     needs: ['transit', 'umbrella'],
@@ -325,8 +319,8 @@ export const martTripScenarios: readonly MartTripConfig[] = [
     id: 'savings-gift',
     shortLabel: 'Savings Plan',
     scenarioIcon: 'savings',
-    title: 'Smart Wallet Choice — Savings Plan',
-    lede: 'Practise setting aside coins for your savings jar before picking a thoughtful card for a friend.',
+    title: 'Savings Plan',
+    lede: 'Save first, then pick a gift.',
     startingBalance: 60,
     budget: 25,
     needs: ['piggy', 'gift'],

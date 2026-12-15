@@ -1,15 +1,20 @@
 import { type MouseEvent, useState } from 'react';
 import { useLenis } from 'lenis/react';
-import { LuCompass, LuMenu, LuType, LuWind, LuX } from 'react-icons/lu';
+import {
+  LuCompass,
+  LuGamepad2,
+  LuMenu,
+  LuSparkles,
+  LuWind,
+  LuX,
+} from 'react-icons/lu';
 import { SpedGrowLogo } from './SpedGrowArtwork';
 import './Shell.css';
 
 export interface TopBarProps {
   calmMode: boolean;
-  lexendMode: boolean;
   onStartTour: () => void;
   onToggleCalmMode: () => void;
-  onToggleLexendMode: () => void;
 }
 
 function prefersReducedMotion(): boolean {
@@ -22,10 +27,8 @@ function prefersReducedMotion(): boolean {
 
 export function TopBar({
   calmMode,
-  lexendMode,
   onStartTour,
   onToggleCalmMode,
-  onToggleLexendMode,
 }: TopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const lenis = useLenis();
@@ -73,13 +76,15 @@ export function TopBar({
             href="#wallet-game-main"
             onClick={(event) => handleAnchorClick(event, '#wallet-game-main')}
           >
-            Smart Wallet
+            <LuGamepad2 aria-hidden="true" size={17} />
+            <span>Play</span>
           </a>
           <a
             href="#pillars"
             onClick={(event) => handleAnchorClick(event, '#pillars')}
           >
-            Our Approach
+            <LuSparkles aria-hidden="true" size={17} />
+            <span>About</span>
           </a>
         </nav>
 
@@ -88,30 +93,22 @@ export function TopBar({
             <button
               type="button"
               className="sg-util-btn sg-util-btn--tour pressable"
+              aria-label="Start guided tour"
               onClick={handleStartTour}
             >
               <LuCompass aria-hidden="true" className="sg-btn-icon" />
-              <span>Guided Tour</span>
+              <span>Tour</span>
             </button>
 
             <button
               type="button"
               className={`sg-util-btn pressable${calmMode ? ' is-active' : ''}`}
+              aria-label="Toggle calm mode"
               aria-pressed={calmMode}
               onClick={onToggleCalmMode}
             >
               <LuWind aria-hidden="true" className="sg-btn-icon" />
-              <span>Calm Mode</span>
-            </button>
-
-            <button
-              type="button"
-              className={`sg-util-btn pressable${lexendMode ? ' is-active' : ''}`}
-              aria-pressed={lexendMode}
-              onClick={onToggleLexendMode}
-            >
-              <LuType aria-hidden="true" className="sg-btn-icon" />
-              <span>Lexend</span>
+              <span>Calm</span>
             </button>
           </div>
 
@@ -142,13 +139,15 @@ export function TopBar({
             href="#wallet-game-main"
             onClick={(event) => handleAnchorClick(event, '#wallet-game-main')}
           >
-            Smart Wallet
+            <LuGamepad2 aria-hidden="true" size={18} />
+            <span>Play</span>
           </a>
           <a
             href="#pillars"
             onClick={(event) => handleAnchorClick(event, '#pillars')}
           >
-            Our Approach
+            <LuSparkles aria-hidden="true" size={18} />
+            <span>About</span>
           </a>
         </nav>
 
@@ -156,30 +155,22 @@ export function TopBar({
           <button
             type="button"
             className="sg-util-btn sg-util-btn--tour pressable"
+            aria-label="Start guided tour"
             onClick={handleStartTour}
           >
             <LuCompass aria-hidden="true" className="sg-btn-icon" />
-            <span>Guided Tour</span>
+            <span>Tour</span>
           </button>
 
           <button
             type="button"
             className={`sg-util-btn pressable${calmMode ? ' is-active' : ''}`}
+            aria-label="Toggle calm mode"
             aria-pressed={calmMode}
             onClick={onToggleCalmMode}
           >
             <LuWind aria-hidden="true" className="sg-btn-icon" />
-            <span>Calm Mode</span>
-          </button>
-
-          <button
-            type="button"
-            className={`sg-util-btn pressable${lexendMode ? ' is-active' : ''}`}
-            aria-pressed={lexendMode}
-            onClick={onToggleLexendMode}
-          >
-            <LuType aria-hidden="true" className="sg-btn-icon" />
-            <span>Lexend</span>
+            <span>Calm</span>
           </button>
         </div>
       </div>

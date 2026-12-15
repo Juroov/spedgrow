@@ -19,6 +19,7 @@ function showCalmToast(
   };
 
   try {
+    sileo.clear();
     if (kind === 'success') {
       sileo.success(options);
     } else if (kind === 'warning') {

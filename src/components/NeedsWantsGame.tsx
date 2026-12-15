@@ -12,14 +12,11 @@ import {
   LuBus,
   LuCandy,
   LuCircleCheck,
-  LuClock,
   LuHeart,
   LuIceCreamCone,
-  LuKeyboard,
   LuLayers,
   LuLightbulb,
   LuRotateCcw,
-  LuScale,
   LuShirt,
   LuSparkles,
   LuStar,
@@ -367,13 +364,17 @@ function NeedsWantsSession({
         aria-atomic="true"
         className="mart-feedback-text"
       >
-        {state.feedback ? state.feedback.text : ''}
+        {state.feedback ? (
+          <span key={state.feedback.text} className="sg-msg-enter">
+            {state.feedback.text}
+          </span>
+        ) : (
+          ''
+        )}
       </div>
 
       {!state.feedback && (
-        <p className="mart-feedback-idle">
-          Choose Need or Want above — calm explanations appear right here.
-        </p>
+        <p className="mart-feedback-idle">Tap Need or Want above.</p>
       )}
     </div>
   );
@@ -422,10 +423,6 @@ function NeedsWantsSession({
       <div className="mart-cover">
         <div className="mart-intro">
           <div>
-            <span className="mart-kicker">
-              <LuScale aria-hidden="true" />
-              <span>Budding Life · Needs vs. Wants</span>
-            </span>
             <h1 id="needs-game-title" className="mart-intro-title">
               {pack.title}
             </h1>
@@ -465,7 +462,7 @@ function NeedsWantsSession({
             })}
           </div>
 
-          <div id="tour-sprout" className="mart-sprout-card">
+          <div id="tour-sprout" className="mart-sprout-card mart-sprout-stage">
             <SavingsSproutSvg
               balance={state.walletBalance}
               startingBalance={pack.startingBalance}
@@ -480,42 +477,12 @@ function NeedsWantsSession({
               </p>
             </div>
           </div>
-
-          <ul className="mart-facts">
-            <li className="mart-fact-item">
-              <span className="mart-fact-icon" aria-hidden="true">
-                <LuClock aria-hidden="true" size={18} />
-              </span>
-              <span>
-                <strong>Calm pace</strong>
-                Sort one clear everyday item at a time without countdowns.
-              </span>
-            </li>
-            <li className="mart-fact-item">
-              <span className="mart-fact-icon" aria-hidden="true">
-                <LuCircleCheck aria-hidden="true" size={18} />
-              </span>
-              <span>
-                <strong>Reasoning over guessing</strong>
-                Helpful hints explain why something is a need or a want.
-              </span>
-            </li>
-            <li className="mart-fact-item">
-              <span className="mart-fact-icon" aria-hidden="true">
-                <LuKeyboard aria-hidden="true" size={18} />
-              </span>
-              <span>
-                <strong>Keyboard friendly</strong>
-                Tab, Enter, and Space move focus smoothly across every step.
-              </span>
-            </li>
-          </ul>
         </div>
 
         <div className="mart-stage">
           <div className="mart-card">
             {state.phase !== 'complete' && currentItem ? (
-              <div>
+              <div key={`item-${state.itemIndex}`} className="sg-stage-enter">
                 <header id="tour-game-summary" className="mart-top">
                   <p
                     className={`mart-balance tabular${
@@ -550,7 +517,7 @@ function NeedsWantsSession({
                   tabIndex={-1}
                   className="mart-prompt"
                 >
-                  Is this item a Need or a Want?
+                  Need or Want?
                 </h2>
 
                 <div id="tour-game-work">
@@ -570,12 +537,12 @@ function NeedsWantsSession({
                         {
                           category: 'need',
                           title: 'Need',
-                          sub: 'Helps daily health or school',
+                          sub: 'Daily essential',
                         },
                         {
                           category: 'want',
                           title: 'Want',
-                          sub: 'Fun extra for after needs',
+                          sub: 'Fun extra',
                         },
                       ] as const
                     ).map((choice) => {
@@ -604,7 +571,12 @@ function NeedsWantsSession({
                         >
                           <div className="nw-category-top">
                             <span className="nw-category-title">
-                              {choice.title}
+                              {choice.category === 'need' ? (
+                                <LuCircleCheck aria-hidden="true" size={18} />
+                              ) : (
+                                <LuSparkles aria-hidden="true" size={18} />
+                              )}
+                              <span>{choice.title}</span>
                             </span>
                             {isTried && (
                               <span className="mart-tried-pill">
@@ -630,7 +602,11 @@ function NeedsWantsSession({
                       onClick={() => dispatch({ type: 'NEXT_ITEM' })}
                     >
                       <span>{isLastItem ? 'See Results' : 'Next Item'}</span>
-                      <LuArrowRight aria-hidden="true" size={18} />
+                      <LuArrowRight
+                        aria-hidden="true"
+                        className="sg-icon-arrow"
+                        size={18}
+                      />
                     </button>
                   )}
                 </div>
@@ -642,23 +618,28 @@ function NeedsWantsSession({
                     type="button"
                     disabled={state.phase !== 'sorting'}
                     className="mart-btn mart-ghost pressable"
+                    aria-label="Repeat instruction"
                     onClick={handleRepeatInstruction}
                   >
                     <LuVolume2 aria-hidden="true" size={17} />
-                    <span>Repeat Instruction</span>
+                    <span>Repeat</span>
                   </button>
                   <button
                     type="button"
                     className="mart-btn mart-ghost pressable"
                     onClick={handleReset}
                   >
-                    <LuRotateCcw aria-hidden="true" size={17} />
+                    <LuRotateCcw
+                      aria-hidden="true"
+                      className="sg-icon-spin"
+                      size={17}
+                    />
                     <span>Try Again</span>
                   </button>
                 </div>
               </div>
             ) : (
-              <div>
+              <div key="complete" className="sg-stage-enter">
                 <div className="mart-done-emblem">
                   <CelebrationEmblemSvg />
                 </div>
@@ -699,7 +680,11 @@ function NeedsWantsSession({
                       onClick={onNextPack}
                     >
                       <span>Next Pack</span>
-                      <LuArrowRight aria-hidden="true" size={18} />
+                      <LuArrowRight
+                        aria-hidden="true"
+                        className="sg-icon-arrow"
+                        size={18}
+                      />
                     </button>
                   )}
                   <button
@@ -707,7 +692,11 @@ function NeedsWantsSession({
                     className="mart-btn mart-ghost pressable"
                     onClick={handleReset}
                   >
-                    <LuRotateCcw aria-hidden="true" size={18} />
+                    <LuRotateCcw
+                      aria-hidden="true"
+                      className="sg-icon-spin"
+                      size={18}
+                    />
                     <span>Try Again</span>
                   </button>
                 </div>

@@ -20,142 +20,17 @@ export interface SmilingCoinSvgProps {
   className?: string;
 }
 
-const ARTWORK_STYLES = `
-.sg-art-logo {
-  width: 156px;
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.sg-art-sprout {
-  width: 144px;
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.sg-art-emblem {
-  width: 108px;
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.sg-art-coin {
-  width: 32px;
-  max-width: 100%;
-  height: auto;
-  display: block;
-  flex-shrink: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .sg-art-draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: sg-art-stroke-draw 0.85s var(--ease-ios, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
-  }
-
-  .sg-art-draw-delay-1 {
-    animation-delay: 0.12s;
-  }
-
-  .sg-art-draw-delay-2 {
-    animation-delay: 0.24s;
-  }
-
-  .sg-art-draw-delay-3 {
-    animation-delay: 0.36s;
-  }
-
-  .sg-art-sprout-group {
-    transition: transform 0.55s var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
-  }
-
-  .sg-art-ray {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    opacity: 0;
-    animation:
-      sg-art-stroke-draw 0.55s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) 0.1s forwards,
-      sg-art-ray-fade 0.55s ease 0.1s forwards;
-  }
-
-  .sg-art-sheen-sweep {
-    animation: sg-art-sheen-slide 3.2s ease-in-out 0.4s 1 forwards;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sg-art-draw,
-  .sg-art-ray {
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-    opacity: 1;
-    animation: none;
-  }
-
-  .sg-art-sprout-group,
-  .sg-art-sheen-sweep {
-    transition: none;
-    animation: none;
-  }
-}
-
-html.calm-mode .sg-art-draw,
-html.calm-mode .sg-art-ray {
-  stroke-dasharray: none;
-  stroke-dashoffset: 0;
-  opacity: 1;
-  animation: none;
-}
-
-html.calm-mode .sg-art-sprout-group,
-html.calm-mode .sg-art-sheen-sweep {
-  transition: none;
-  animation: none;
-}
-
-@keyframes sg-art-stroke-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes sg-art-ray-fade {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes sg-art-sheen-slide {
-  0% {
-    transform: translateX(-34px);
-    opacity: 0;
-  }
-  35% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateX(34px);
-    opacity: 0;
-  }
-}
-`;
-
 export function SpedGrowLogo({ className }: SpedGrowLogoProps) {
   const classes = className ? `sg-art-logo ${className}` : 'sg-art-logo';
 
   return (
     <svg
       className={classes}
-      viewBox="0 0 185 50"
+      viewBox="0 0 218 50"
       fill="none"
       aria-hidden="true"
       focusable="false"
     >
-      <style>{ARTWORK_STYLES}</style>
       <circle
         cx="24"
         cy="28"
@@ -181,7 +56,8 @@ export function SpedGrowLogo({ className }: SpedGrowLogoProps) {
         strokeWidth="2"
         strokeLinejoin="round"
         pathLength={1}
-        className="sg-art-draw sg-art-draw-delay-1"
+        style={{ transformOrigin: '24px 12px' }}
+        className="sg-art-draw sg-art-draw-delay-1 sg-art-leaf-left"
       />
       <path
         d="M24 12C24 12 27 3 35 6C34 13 27 14 24 12Z"
@@ -190,14 +66,16 @@ export function SpedGrowLogo({ className }: SpedGrowLogoProps) {
         strokeWidth="2"
         strokeLinejoin="round"
         pathLength={1}
-        className="sg-art-draw sg-art-draw-delay-2"
+        style={{ transformOrigin: '24px 12px' }}
+        className="sg-art-draw sg-art-draw-delay-2 sg-art-leaf-right"
       />
       <text
-        x="50"
-        y="35"
-        fontFamily="var(--font-display, 'Fredoka', system-ui, sans-serif)"
+        x="48"
+        y="34"
+        fontFamily="var(--font-display, 'Lexend', system-ui, sans-serif)"
         fontWeight="700"
-        fontSize="27"
+        fontSize="25"
+        letterSpacing="0"
         fill="var(--sg-forest, #133C2B)"
       >
         SpedGrow
@@ -234,7 +112,6 @@ export function SavingsSproutSvg({
       aria-hidden="true"
       focusable="false"
     >
-      <style>{ARTWORK_STYLES}</style>
       <defs>
         <linearGradient id={coinGradId} x1="52" y1="8" x2="92" y2="48" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFD25A" />
@@ -300,7 +177,8 @@ export function SavingsSproutSvg({
           strokeWidth="2.6"
           strokeLinejoin="round"
           pathLength={1}
-          className="sg-art-draw sg-art-draw-delay-1"
+          style={{ transformOrigin: '72px 78px' }}
+          className="sg-art-draw sg-art-draw-delay-1 sg-art-leaf-left"
         />
         <path
           d="M72 64C72 64 100 62 103 42C84 42 75 54 72 64Z"
@@ -309,7 +187,8 @@ export function SavingsSproutSvg({
           strokeWidth="2.6"
           strokeLinejoin="round"
           pathLength={1}
-          className="sg-art-draw sg-art-draw-delay-2"
+          style={{ transformOrigin: '72px 64px' }}
+          className="sg-art-draw sg-art-draw-delay-2 sg-art-leaf-right"
         />
 
         {/* Smiling Gold Coin Bloom */}
@@ -421,7 +300,6 @@ export function CelebrationEmblemSvg({ className }: CelebrationEmblemSvgProps) {
       aria-hidden="true"
       focusable="false"
     >
-      <style>{ARTWORK_STYLES}</style>
       <defs>
         <linearGradient id={cupGradId} x1="36" y1="36" x2="84" y2="86" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFD25A" />
@@ -553,7 +431,6 @@ export function SmilingCoinSvg({ className }: SmilingCoinSvgProps) {
       focusable="false"
       className={className ? `sg-art-coin ${className}` : 'sg-art-coin'}
     >
-      <style>{ARTWORK_STYLES}</style>
       <circle
         cx="18"
         cy="18"

@@ -52,16 +52,19 @@
   --r-pill: 999px;
 
   /* Typography */
-  --font-display: 'Fredoka', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-lexend: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Emil Kowalski Signature Motion Curves */
-  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Emil Kowalski Motion Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ios: var(--ease-drawer);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-settle: var(--ease-drawer);
 
   /* --- Layer 2: Semantic Tokens --- */
   --bg-page: var(--sg-canvas);
@@ -145,8 +148,16 @@ body,
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.65;
+  letter-spacing: 0.02em;
+  word-spacing: 0.06em;
+  caret-color: var(--sg-sprout);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(245, 183, 49, 0.34);
+  color: var(--sg-ink);
 }
 
 button,
@@ -161,13 +172,19 @@ button {
   cursor: pointer;
 }
 
+a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
 h1,
 h2,
 h3,
 h4 {
   font-family: var(--font-display);
   color: var(--text-brand);
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 :focus {
@@ -212,24 +229,44 @@ h4 {
 }
 
 /* ==========================================================================
-   TACTILE PRESS FEEDBACK (EMIL KOWALSKI SPRING/EXPO CRAFT)
+   TACTILE PRESS FEEDBACK (EMIL KOWALSKI ASYMMETRIC SPRING/EXPO CRAFT)
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.calm-mode) .pressable {
     transition:
-      transform 0.16s var(--ease-out-expo),
-      background-color 0.18s var(--ease-ios),
-      border-color 0.18s var(--ease-ios),
-      box-shadow 0.18s var(--ease-out-expo),
-      color 0.18s var(--ease-ios);
-  }
-
-  html:not(.calm-mode) .pressable:hover:not(:disabled) {
-    transform: translate(-1px, -1px);
+      transform 180ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      box-shadow 180ms var(--ease-out),
+      color 160ms var(--ease-out);
   }
 
   html:not(.calm-mode) .pressable:active:not(:disabled) {
     transform: translate(2px, 2px);
+    transition-duration: 90ms;
+  }
+
+  html:not(.calm-mode) .sg-icon-arrow,
+  html:not(.calm-mode) .sg-icon-spin {
+    transition: transform 180ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html:not(.calm-mode) .pressable:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+    }
+
+    html:not(.calm-mode) .pressable:hover:not(:disabled) .sg-icon-arrow {
+      transform: translateX(3px);
+    }
+
+    html:not(.calm-mode) .sg-back-top-btn:hover:not(:disabled) .sg-icon-arrow {
+      transform: translateY(-3px);
+    }
+
+    html:not(.calm-mode) .pressable:hover:not(:disabled) .sg-icon-spin {
+      transform: rotate(35deg);
+    }
   }
 }
 
@@ -276,14 +313,17 @@ html.calm-mode *::after {
 }
 
 /* ==========================================================================
-   SCROLL PROGRESS BAR & REVEAL ANIMATIONS
+   SCROLL PROGRESS BAR, REVEAL & STAGE TRANSITIONS
    ========================================================================== */
 #scrollProgress {
   position: fixed;
   top: 0;
   left: 0;
   height: var(--scroll-progress-height);
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
   background: linear-gradient(
     90deg,
     var(--sg-sprout),
@@ -292,7 +332,6 @@ html.calm-mode *::after {
     var(--sg-sky)
   );
   z-index: 1000;
-  border-radius: 0 4px 4px 0;
   pointer-events: none;
 }
 
@@ -304,15 +343,215 @@ html.calm-mode *::after {
 @media (prefers-reduced-motion: no-preference) {
   html:not(.calm-mode) .reveal {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
     transition:
-      opacity 0.45s var(--ease-out-expo),
-      transform 0.45s var(--ease-out-expo);
+      opacity 280ms var(--ease-out),
+      transform 280ms var(--ease-out);
   }
 
   html:not(.calm-mode) .reveal.in {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  html:not(.calm-mode) .reveal:nth-child(2) {
+    transition-delay: 40ms;
+  }
+
+  html:not(.calm-mode) .reveal:nth-child(3) {
+    transition-delay: 80ms;
+  }
+
+  html:not(.calm-mode) .reveal:nth-child(4) {
+    transition-delay: 120ms;
+  }
+
+  html:not(.calm-mode) .sg-stage-enter {
+    animation: sg-stage-in 220ms var(--ease-out) both;
+  }
+
+  html:not(.calm-mode) .sg-msg-enter {
+    animation: sg-msg-in 180ms var(--ease-out) both;
+  }
+
+  html:not(.calm-mode) .sg-coin-drop {
+    animation: sg-coin-pop 260ms var(--ease-out);
+  }
+}
+
+@keyframes sg-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sg-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sg-coin-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   BRANDED SVG ARTWORK & DRAW-ON MOTION
+   ========================================================================== */
+.sg-art-logo {
+  width: 176px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sg-art-sprout {
+  width: 144px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sg-art-emblem {
+  width: 108px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sg-art-coin {
+  width: 32px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.calm-mode) .sg-art-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sg-art-stroke-draw 680ms var(--ease-out) forwards;
+  }
+
+  html:not(.calm-mode) .sg-art-draw-delay-1 {
+    animation-delay: 80ms;
+  }
+
+  html:not(.calm-mode) .sg-art-draw-delay-2 {
+    animation-delay: 160ms;
+  }
+
+  html:not(.calm-mode) .sg-art-draw-delay-3 {
+    animation-delay: 240ms;
+  }
+
+  html:not(.calm-mode) .sg-art-sprout-group {
+    transition: transform 320ms var(--ease-spring);
+  }
+
+  html:not(.calm-mode) .sg-art-leaf-left,
+  html:not(.calm-mode) .sg-art-leaf-right {
+    transition: transform 240ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html:not(.calm-mode) .sg-brand-link:hover .sg-art-leaf-left,
+    html:not(.calm-mode) .mart-sprout-stage:hover .sg-art-leaf-left {
+      transform: rotate(-4deg);
+    }
+
+    html:not(.calm-mode) .sg-brand-link:hover .sg-art-leaf-right,
+    html:not(.calm-mode) .mart-sprout-stage:hover .sg-art-leaf-right {
+      transform: rotate(4deg);
+    }
+  }
+
+  html:not(.calm-mode) .sg-art-ray {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    animation:
+      sg-art-stroke-draw 420ms var(--ease-out) 60ms forwards,
+      sg-art-ray-fade 420ms ease 60ms forwards;
+  }
+
+  html:not(.calm-mode) .sg-art-sheen-sweep {
+    animation: sg-art-sheen-slide 900ms var(--ease-out) 120ms 1 forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-art-draw,
+  .sg-art-ray {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation: none;
+  }
+
+  .sg-art-sprout-group,
+  .sg-art-sheen-sweep {
+    transition: none;
+    animation: none;
+  }
+}
+
+html.calm-mode .sg-art-draw,
+html.calm-mode .sg-art-ray {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  opacity: 1;
+  animation: none;
+}
+
+html.calm-mode .sg-art-sprout-group,
+html.calm-mode .sg-art-sheen-sweep {
+  transition: none;
+  animation: none;
+}
+
+@keyframes sg-art-stroke-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sg-art-ray-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sg-art-sheen-slide {
+  0% {
+    transform: translateX(-34px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(34px);
+    opacity: 0;
   }
 }
 
@@ -429,10 +668,12 @@ html.calm-mode *::after {
   font-weight: 700;
 }
 
-.driver-popover.spedgrow-tour-popover .driver-popover-next-btn:hover {
-  background-color: #ffd05b;
-  border-color: var(--sg-ink);
-  color: var(--sg-ink);
+@media (hover: hover) and (pointer: fine) {
+  .driver-popover.spedgrow-tour-popover .driver-popover-next-btn:hover {
+    background-color: #ffd05b;
+    border-color: var(--sg-ink);
+    color: var(--sg-ink);
+  }
 }
 
 .driver-popover.spedgrow-tour-popover .driver-popover-arrow-side-left {
@@ -454,58 +695,78 @@ html.calm-mode *::after {
 /* ==========================================================================
    SILEO — SPEDGROW TOAST POLISH (WCAG AA CONTRAST & CALM MODE SAFE)
    ========================================================================== */
-[data-sileo-viewport] {
+html body [data-sileo-viewport] {
   z-index: 900;
-  --sileo-width: min(340px, calc(100vw - 1.5rem));
 }
 
-[data-sileo-toast] {
+@media (max-width: 480px) {
+  html body [data-sileo-viewport] {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 10px !important;
+    padding: 0 !important;
+    max-width: 100vw !important;
+    align-items: center !important;
+    transform: translateX(-50%);
+    transform-origin: bottom center;
+  }
+}
+
+@media (max-width: 390px) {
+  html body [data-sileo-viewport] {
+    transform: translateX(-50%) scale(0.92);
+  }
+}
+
+@media (max-width: 350px) {
+  html body [data-sileo-viewport] {
+    transform: translateX(-50%) scale(0.84);
+  }
+}
+
+html body [data-sileo-toast] {
   font-family: var(--font-body);
 }
 
-[data-sileo-toast]:focus-visible {
+html body [data-sileo-canvas] {
+  filter: drop-shadow(0 8px 20px rgba(17, 42, 32, 0.22));
+}
+
+html body [data-sileo-toast]:focus-visible {
   outline: 3px solid #1a56db;
   outline-offset: 2px;
 }
 
-[data-sileo-title] {
+html body [data-sileo-viewport] [data-sileo-title],
+html body [data-sileo-viewport][data-theme] [data-sileo-title] {
   font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 600;
   text-transform: none;
+  color: var(--sg-paper) !important;
 }
 
-[data-sileo-viewport][data-theme='light'] [data-sileo-title],
-[data-sileo-viewport]:not([data-theme='dark']) [data-sileo-title] {
-  color: var(--sg-ink);
-}
-
-[data-sileo-viewport][data-theme='light'] [data-sileo-description],
-[data-sileo-viewport]:not([data-theme='dark']) [data-sileo-description] {
-  color: var(--sg-ink);
+html body [data-sileo-viewport] [data-sileo-description],
+html body [data-sileo-viewport][data-theme] [data-sileo-description] {
+  color: var(--sg-paper) !important;
   font-size: 0.875rem;
   line-height: 1.45;
+  font-weight: 500;
 }
 
-[data-sileo-viewport][data-theme='dark'] [data-sileo-description] {
-  color: var(--sg-paper);
-  font-size: 0.875rem;
-  line-height: 1.45;
+html body [data-sileo-viewport] [data-sileo-badge][data-state='success'],
+html body [data-sileo-viewport] [data-sileo-title][data-state='success'] {
+  --_c: #6ee7b7;
 }
 
-[data-sileo-badge][data-state='success'],
-[data-sileo-title][data-state='success'] {
-  --_c: var(--sg-sprout);
+html body [data-sileo-viewport] [data-sileo-badge][data-state='warning'],
+html body [data-sileo-viewport] [data-sileo-title][data-state='warning'] {
+  --_c: var(--sg-coin);
 }
 
-[data-sileo-badge][data-state='warning'],
-[data-sileo-title][data-state='warning'] {
-  --_c: var(--sg-amber-border);
-}
-
-[data-sileo-badge][data-state='info'],
-[data-sileo-title][data-state='info'] {
-  --_c: var(--sg-info-border);
+html body [data-sileo-viewport] [data-sileo-badge][data-state='info'],
+html body [data-sileo-viewport] [data-sileo-title][data-state='info'] {
+  --_c: #93c5fd;
 }
 
 html.calm-mode [data-sileo-viewport],
