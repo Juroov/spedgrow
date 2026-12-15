@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Wallet Choice | SpedGrow</title>
+<meta name="claude:search" content="A calm three-step shopping mini game where a learner fills a basket within a coin budget, pays at the counter by tapping coins, then picks the right change. Gold coin buttons, forest green and warm paper colours from the SpedGrow brand, with Calm Mode and Lexend reading toggles. Also known as a kids money counting or Mart trip game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1B5E3A; --meadow:#2E8B57; --coin:#F5B82E; --sky:#2B7DE9;
+  --paper:#FAF7F0; --linen:#F1ECE1; --ink:#132A1E; --moss:#3E5649;
+  --card:#FFFFFF; --rule:rgba(19,42,30,.16); --focus:#1d4ed8;
+  --deep:#132A1E; --on-coin:#132A1E;
+  --f-display:'Fredoka',system-ui,sans-serif; --f-body:'Nunito',system-ui,sans-serif;
+  --ease-spring:cubic-bezier(.34,1.56,.64,1); --ease-ui:cubic-bezier(.22,1,.36,1);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#0F1F17;--linen:#162A20;--ink:#F3EFE4;--moss:#B7C9BD;--card:#1B3226;--rule:rgba(243,239,228,.2);--focus:#8DB8FF;--deep:#0A1610}
+}
+:root[data-theme="dark"]{--paper:#0F1F17;--linen:#162A20;--ink:#F3EFE4;--moss:#B7C9BD;--card:#1B3226;--rule:rgba(243,239,228,.2);--focus:#8DB8FF;--deep:#0A1610}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+html.lexend body,html.lexend button{font-family:'Lexend',system-ui,sans-serif;letter-spacing:.015em}
+button{font-family:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 20px;border-bottom:1px solid var(--rule)}
+.logo{display:inline-flex;align-items:center;min-height:48px}
+.logo svg{display:block;max-width:100%;height:auto}
+.utils{display:flex;gap:8px;flex-wrap:wrap}
+.util{min-height:48px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);font:600 15px var(--f-display)}
+.util:hover{border-color:var(--forest)}
+.util[aria-pressed="true"]{background:var(--forest);color:#FAF7F0;border-color:var(--forest)}
+
+.cover{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--rule)}
+.intro{padding:40px 20px 32px;display:flex;flex-direction:column;gap:28px;justify-content:space-between}
+.intro h1{font:700 clamp(36px,6vw,60px)/1.06 var(--f-display);letter-spacing:-.02em;margin:0 0 16px}
+.intro .lede{font-size:19px;color:var(--moss);max-width:44ch;margin:0}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.facts li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);color:var(--moss);font-size:15.5px}
+.facts strong{display:block;color:var(--ink);font:600 17px var(--f-display)}
+.facts svg{margin-top:2px}
+.stage{background:var(--forest);padding:32px 16px;display:flex;justify-content:center;align-items:flex-start}
+
+.game{width:100%;max-width:480px;background:var(--card);color:var(--ink);border-radius:20px;padding:16px;border:1px solid var(--deep);box-shadow:0 6px 0 var(--deep)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.balance{display:inline-flex;align-items:center;gap:8px;margin:0;font:700 22px var(--f-display);background:var(--linen);border-radius:999px;padding:4px 16px 4px 6px}
+.balance.bump{animation:bump .7s var(--ease-spring)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.stepwrap{text-align:right}
+.step{margin:0;font:600 15px var(--f-display);color:var(--moss)}
+.dots{display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
+.dots i{width:22px;height:8px;border-radius:99px;background:var(--linen);border:1px solid var(--rule)}
+.dots i.on{background:var(--forest);border-color:var(--forest)}
+.prompt{font:700 26px/1.2 var(--f-display);margin:20px 0 16px;letter-spacing:-.01em}
+.options{display:grid;gap:12px}
+.btn{min-width:48px;min-height:48px;padding:12px 16px;font-size:17px;font-weight:700;border-radius:12px;border:3px solid #132A1E;text-align:left;transition:transform .18s var(--ease-ui),background-color .2s}
+.btn:active:not(:disabled){transform:scale(.97)}
+.opt{background:var(--coin);color:var(--on-coin);font-family:var(--f-display);font-size:18px}
+.opt:hover:not(:disabled){background:#ffc93c}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.feedback{min-height:64px;margin:16px 0;padding:12px 14px;border-radius:12px;background:var(--linen);border-left:6px solid var(--meadow);font-weight:700}
+.feedback:empty{background:transparent;border-left-color:transparent}
+.controls{display:flex;flex-wrap:wrap;gap:10px}
+.ghost{flex:1 1 150px;background:var(--card);color:var(--ink);text-align:center;font-family:var(--f-display);font-size:16px;border-color:var(--ink)}
+.ghost:hover{background:var(--linen)}
+.done h1{font:700 34px/1.1 var(--f-display);margin:8px 0 10px}
+.done h1:focus{outline:none}
+.done .note{margin:0 0 12px;font-weight:700;color:var(--moss)}
+.big{display:inline-block;margin:0 0 16px;padding:10px 18px;border-radius:14px;background:var(--coin);color:var(--on-coin);border:3px solid #132A1E;font:700 24px var(--f-display)}
+.done h2{font:700 20px var(--f-display);margin:0 0 6px}
+.tx{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--rule)}
+.tx li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.tx strong{font:700 17px var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.done .btn{width:100%;text-align:center}
+[hidden]{display:none!important}
+
+footer{background:#132A1E;color:#FAF7F0;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));font-size:15px}
+footer b{font-family:var(--f-display);color:#F5B82E}
+footer p{margin:0;max-width:70ch}
+
+@media (min-width:900px){
+  .bar{padding:8px 40px}
+  .cover{grid-template-columns:1.1fr .9fr;min-height:620px}
+  .intro{padding:64px 48px 40px 40px}
+  .stage{padding:56px 40px;align-items:center}
+}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.item{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);color:var(--ink);border-color:var(--ink);text-align:center;font-family:var(--f-display);padding:10px 8px}
+.item .ic{font-size:30px;line-height:1}
+.item .nm{font-size:16px;font-weight:600}
+.item .pr{font-size:15px;color:var(--moss)}
+.item[aria-pressed="true"]{background:var(--forest);color:#FAF7F0}
+.item[aria-pressed="true"] .pr{color:#FAF7F0}
+.item[aria-pressed="true"] .nm::before{content:"\2713  "}
+.basket{margin-top:14px;padding:12px;background:var(--linen);border-radius:12px}
+.basket p{margin:0 0 8px;font-weight:700}
+.meter{height:16px;border-radius:99px;border:1px solid var(--rule);background:var(--card);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--forest);transition:width .5s var(--ease-spring)}
+.meter.over i{background:#E05A47}
+.go{width:100%;margin-top:12px;text-align:center}
+.tray{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.coinbtn{width:64px;height:64px;border-radius:50%;background:var(--coin);color:var(--on-coin);border:3px solid #132A1E;font:700 20px var(--f-display);text-align:center;padding:0}
+.coinbtn:disabled{opacity:.4}
+.counter{min-height:56px;padding:10px;border-radius:12px;background:var(--linen);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.counter .c{width:34px;height:34px;border-radius:50%;background:var(--coin);border:2px solid #132A1E;color:#132A1E;font:700 14px var(--f-display);display:grid;place-items:center}
+.paidline{margin:8px 0 0;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1 1 140px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#play" aria-label="SpedGrow">
+    <svg width="132" height="36" viewBox="0 0 180 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="26" r="16" fill="#F5B82E" stroke="#132A1E" stroke-width="2.6"/>
+      <circle cx="19" cy="23" r="1.8" fill="#132A1E"/><circle cx="29" cy="23" r="1.8" fill="#132A1E"/>
+      <path d="M18 29C20.5 32.5 27.5 32.5 30 29" stroke="#132A1E" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M24 10C24 10 23 3 15 4C15 11 21 12 24 11Z" fill="#1B5E3A" stroke="#132A1E" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M24 11C24 11 27 2 35 5C34 12 27 13 24 11Z" fill="#2E8B57" stroke="#132A1E" stroke-width="2" stroke-linejoin="round"/>
+      <text x="50" y="34" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="var(--ink)">Sped<tspan fill="#2E8B57">Grow</tspan></text>
+    </svg>
+  </a>
+  <div class="utils">
+    <button type="button" class="util" id="calmBtn" aria-pressed="false">Calm Mode</button>
+    <button type="button" class="util" id="lexBtn" aria-pressed="false">Lexend</button>
+  </div>
+</header>
+
+<section class="cover">
+  <div class="intro">
+    <div>
+      <h1>Smart Wallet Choice</h1>
+      <p class="lede">Take a Mart trip with your play-coin wallet. Shop for school supplies, pay at the counter and check your change. Take all the time you need.</p>
+    </div>
+    <ul class="facts">
+      <li>
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" stroke="#1B5E3A" stroke-width="2.4"/><path d="M14 8v6l4 2" stroke="#1B5E3A" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span><strong>No timers, no pressure</strong>No countdowns, no lives, no streaks to protect.</span>
+      </li>
+      <li>
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#F5B82E" stroke="#132A1E" stroke-width="2.4"/><path d="M9 14.5l3.5 3.5L19 11" stroke="#132A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>Gentle guidance</strong>A hint never touches your coins. You just try again.</span>
+      </li>
+      <li>
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="3" y="7" width="22" height="14" rx="4" stroke="#1B5E3A" stroke-width="2.4"/><path d="M8 17h12" stroke="#1B5E3A" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span><strong>Keyboard friendly</strong>Tab to move, Enter or Space to choose.</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="stage" id="play">
+    <div class="game">
+      <main id="playing">
+        <header class="top">
+          <p class="balance" id="balance"></p>
+          <div class="stepwrap">
+            <p class="step" id="step"></p>
+            <div class="dots" id="dots" aria-hidden="true"></div>
+          </div>
+        </header>
+        <h1 class="prompt" id="prompt"></h1>
+        <div id="work"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button type="button" class="btn ghost" id="repeatBtn">Repeat Instruction</button>
+          <button type="button" class="btn ghost" id="resetBtn">Try Again</button>
+        </div>
+      </main>
+
+      <main class="done" id="done" hidden>
+        <h1 id="doneTitle" tabindex="-1">All done!</h1>
+        <p class="note" id="doneFeedback" role="status" aria-live="polite"></p>
+        <p class="big" id="final"></p>
+        <h2>Your transactions</h2>
+        <ul class="tx" id="tx"></ul>
+        <button type="button" class="btn opt" id="resetBtn2">Try Again</button>
+      </main>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Sample preview.</b> A visual take on the Smart Wallet Choice build spec with a hands-on Mart Trip mini game, styled with the SpedGrow brand: Warm Paper, Sprout Forest and Sunbeam Coin, set in Fredoka and Nunito.</p>
+</footer>
+
+<script>
+/* ---- Content (config) ---- */
+const config = {
+  startingBalance: 50, budget: 20, needs: ["notebook","pencil"], listText: "a notebook and a pencil", coins: [1,5,10,20],
+  items: [
+    {id:"notebook",name:"Notebook",price:12,icon:"📓"}, {id:"pencil",name:"Pencil",price:3,icon:"✏️"},
+    {id:"stickers",name:"Sticker pack",price:15,icon:"⭐"}, {id:"candy",name:"Candy bundle",price:8,icon:"🍬"},
+    {id:"juice",name:"Juice box",price:6,icon:"🧃"}
+  ],
+  prompts: [
+    () => `Fill your basket with ${config.listText}. Stay within ${config.budget} coins.`,
+    s => `Pay at the counter. Your total is ${total(s)} coins. Tap coins to hand them over.`,
+    s => `You handed over ${paidSum(s)} coins for ${total(s)} coins. How many coins come back?`
+  ],
+  text: {
+    missing: "Check your list. What else do you need?",
+    over: () => `That is over your ${config.budget} coin budget. Put one item back.`,
+    basketOk: t => `Nice! Your basket fits the budget. The total is ${t} coins.`,
+    short: t => `Add a few more coins to reach ${t}.`,
+    walletFull: "That is every coin in your wallet.",
+    paid: "Thank you! Now check your change.",
+    changeHint: (t, p) => `Count up from ${t} to ${p}. How many coins is that?`,
+    payLabel: "Paid at the counter", changeLabel: "Change back",
+    done: "Great! You shopped, paid and checked your change."
+  }
+};
+
+/* ---- Pure logic ---- */
+const sumPrice = ids => ids.reduce((n, id) => n + config.items.find(i => i.id === id).price, 0);
+const total = s => sumPrice(s.basket);
+const paidSum = s => s.paid.reduce((n, v) => n + v, 0);
+const changeOptions = s => { const c = paidSum(s) - total(s); return [...new Set([c, c + 2, c + 5])]; };
+function createInitialState(){
+  return { stage:0, wallet:config.startingBalance, basket:[], paid:[], transactions:[], disabled:[], feedback:"", isComplete:false };
+}
+function reducer(s, a){
+  const T = config.text;
+  if (a.type === "RESET") return createInitialState();
+  if (s.isComplete) return s;
+  if (a.type === "REPEAT_INSTRUCTION") return { ...s, feedback: config.prompts[s.stage](s) };
+  if (s.stage === 0){
+    if (a.type === "TOGGLE_ITEM"){
+      if (!config.items.some(i => i.id === a.id)) return s;
+      const basket = s.basket.includes(a.id) ? s.basket.filter(x => x !== a.id) : [...s.basket, a.id];
+      return { ...s, basket, feedback:"" };
+    }
+    if (a.type === "CHECK_BASKET"){
+      if (!config.needs.every(n => s.basket.includes(n))) return { ...s, feedback:T.missing };
+      if (total(s) > config.budget) return { ...s, feedback:T.over() };
+      return { ...s, stage:1, feedback:T.basketOk(total(s)) };
+    }
+  }
+  if (s.stage === 1){
+    if (a.type === "ADD_COIN"){
+      if (!config.coins.includes(a.value)) return s;
+      if (paidSum(s) + a.value > s.wallet) return { ...s, feedback:T.walletFull };
+      return { ...s, paid:[...s.paid, a.value], feedback:"" };
+    }
+    if (a.type === "UNDO_COIN") return { ...s, paid:s.paid.slice(0, -1), feedback:"" };
+    if (a.type === "PAY"){
+      if (paidSum(s) < total(s)) return { ...s, feedback:T.short(total(s)) };
+      return { ...s, stage:2, wallet:s.wallet - paidSum(s), disabled:[], feedback:T.paid,
+               transactions:[...s.transactions, { label:T.payLabel, delta:-paidSum(s) }] };
+    }
+  }
+  if (s.stage === 2 && a.type === "SELECT_CHANGE"){
+    const c = paidSum(s) - total(s);
+    if (!changeOptions(s).includes(a.value) || s.disabled.includes(a.value)) return s;
+    if (a.value !== c) return { ...s, disabled:[...s.disabled, a.value], feedback:T.changeHint(total(s), paidSum(s)) };
+    return { ...s, wallet:s.wallet + c, isComplete:true, feedback:T.done,
+             transactions: c > 0 ? [...s.transactions, { label:T.changeLabel, delta:c }] : s.transactions };
+  }
+  return s;
+}
+
+/* ---- View ---- */
+const $ = id => document.getElementById(id);
+const coinSvg = '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#F5B82E" stroke="#132A1E" stroke-width="2.6"/><circle cx="13.5" cy="16" r="1.7" fill="#132A1E"/><circle cx="22.5" cy="16" r="1.7" fill="#132A1E"/><path d="M12.5 21.5c2.2 3 8.8 3 11 0" stroke="#132A1E" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg>';
+const coinWord = n => n === 1 ? "1 coin" : `${n} coins`;
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function btn(cls, text, key, onClick, disabled){
+  const b = el("button", cls, text); b.type = "button"; b.dataset.key = key; b.disabled = !!disabled;
+  b.addEventListener("click", onClick); return b;
+}
+let state = createInitialState();
+
+const views = [
+  s => {
+    const box = el("div");
+    const shelf = el("div", "shelf");
+    config.items.forEach(i => {
+      const b = btn("btn item", "", `item-${i.id}`, () => dispatch({ type:"TOGGLE_ITEM", id:i.id }));
+      const ic = el("span", "ic", i.icon); ic.setAttribute("aria-hidden", "true");
+      b.append(ic, el("span", "nm", i.name), el("span", "pr", coinWord(i.price)));
+      b.setAttribute("aria-pressed", String(s.basket.includes(i.id)));
+      shelf.append(b);
+    });
+    const t = total(s), bk = el("div", "basket");
+    const m = el("div", "meter" + (t > config.budget ? " over" : "")); m.setAttribute("aria-hidden", "true");
+    const fill = el("i"); fill.style.width = Math.min(100, t / config.budget * 100) + "%"; m.append(fill);
+    bk.append(el("p", "", `Basket: ${t} of ${config.budget} coins`), m);
+    box.append(shelf, bk, btn("btn opt go", "Check Basket", "check", () => dispatch({ type:"CHECK_BASKET" })));
+    return box;
+  },
+  s => {
+    const box = el("div"), tray = el("div", "tray");
+    config.coins.forEach(v => {
+      const b = btn("btn coinbtn", String(v), `coin-${v}`, () => dispatch({ type:"ADD_COIN", value:v }), paidSum(s) + v > s.wallet);
+      b.setAttribute("aria-label", `Add ${coinWord(v)}`); tray.append(b);
+    });
+    const counter = el("div", "counter"); counter.setAttribute("aria-hidden", "true");
+    s.paid.forEach(v => counter.append(el("span", "c", String(v))));
+    const row = el("div", "row");
+    row.append(btn("btn ghost", "Take Back Last Coin", "undo", () => dispatch({ type:"UNDO_COIN" }), !s.paid.length),
+               btn("btn opt", "Pay Now", "pay", () => dispatch({ type:"PAY" })));
+    box.append(tray, counter, el("p", "paidline", `Handed over: ${coinWord(paidSum(s))}`), row);
+    return box;
+  },
+  s => {
+    const box = el("div", "options");
+    changeOptions(s).forEach(v => box.append(
+      btn("btn opt", v === 0 ? "No coins" : coinWord(v), `chg-${v}`, () => dispatch({ type:"SELECT_CHANGE", value:v }), s.disabled.includes(v))));
+    return box;
+  }
+];
+
+function dispatch(action){
+  const prev = state, ae = document.activeElement, key = ae && ae.dataset ? ae.dataset.key : null;
+  state = reducer(state, action);
+  render(prev, action, key);
+}
+
+function render(prev, action, key){
+  const s = state, done = s.isComplete, n = config.prompts.length;
+  $("playing").hidden = done; $("done").hidden = !done;
+  if (!done){
+    $("balance").innerHTML = coinSvg + '<span id="bal"></span>';
+    $("bal").textContent = coinWord(s.wallet);
+    $("step").textContent = `Step ${s.stage + 1} of ${n}`;
+    $("dots").innerHTML = config.prompts.map((_, i) => `<i class="${i <= s.stage ? "on" : ""}"></i>`).join("");
+    $("prompt").textContent = config.prompts[s.stage](s);
+    $("work").replaceChildren(views[s.stage](s));
+    $("feedback").textContent = s.feedback;
+  } else {
+    $("doneFeedback").textContent = s.feedback;
+    $("final").textContent = `Final balance: ${coinWord(s.wallet)}`;
+    $("tx").replaceChildren(...s.transactions.map(t => {
+      const li = el("li"), d = el("strong", "", t.delta >= 0 ? `+${t.delta}` : `${t.delta}`);
+      li.append(el("span", "", t.label), d); return li;
+    }));
+  }
+  if (s.wallet !== prev.wallet && !done){
+    const b = $("balance"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+  }
+  /* focus */
+  const first = () => { const f = $("work").querySelector("button:not(:disabled)"); if (f) f.focus(); };
+  if (action.type === "INIT") return;
+  if (action.type === "REPEAT_INSTRUCTION") $("repeatBtn").focus();
+  else if (done) $("doneTitle").focus();
+  else if (action.type === "RESET" || s.stage !== prev.stage) first();
+  else if (key){
+    const same = $("work").querySelector(`[data-key="${key}"]`);
+    if (same && !same.disabled) same.focus(); else first();
+  }
+}
+
+$("repeatBtn").addEventListener("click", () => dispatch({ type:"REPEAT_INSTRUCTION" }));
+$("resetBtn").addEventListener("click", () => dispatch({ type:"RESET" }));
+$("resetBtn2").addEventListener("click", () => dispatch({ type:"RESET" }));
+
+function toggle(btn, cls){
+  btn.addEventListener("click", () => {
+    const on = document.documentElement.classList.toggle(cls);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+}
+toggle($("calmBtn"), "calm");
+toggle($("lexBtn"), "lexend");
+
+render(state, { type:"INIT" }, null);
+</script>
+</body>
+</html>

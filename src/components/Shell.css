@@ -1,0 +1,484 @@
+/* ==========================================================================
+   SPEDGROW SHELL — TOPBAR, LEARNING PILLARS BAND & SPROUT FOREST FOOTER
+   320px-safe fluid layout using Brandbook 3-layer tokens from global.css
+   ========================================================================== */
+
+.sg-shell-wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sg-btn-icon {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   STICKY FROSTED-GLASS TOPBAR
+   ========================================================================== */
+.sg-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background-color: rgba(250, 248, 244, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sg-topbar-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  min-height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sg-brand-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--btn-min-size);
+  min-height: var(--btn-min-size);
+  padding: 2px 4px;
+  border-radius: var(--btn-radius);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.sg-brand-logo {
+  width: clamp(124px, 36vw, 152px);
+  height: auto;
+}
+
+.sg-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sg-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--btn-min-size);
+  min-height: var(--btn-min-size);
+  padding: 0 14px;
+  border-radius: var(--btn-radius);
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--text-brand);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sg-nav-links a:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-brand);
+}
+
+.sg-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sg-nav-utils {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sg-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--btn-min-size);
+  min-height: var(--btn-min-size);
+  padding: 0 14px;
+  border: var(--border-ink);
+  border-radius: var(--pill-radius);
+  background-color: var(--bg-surface);
+  color: var(--sg-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: var(--shadow-tactile-xs);
+}
+
+.sg-util-btn:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--sg-ink);
+  box-shadow: var(--shadow-tactile-sm);
+}
+
+.sg-util-btn:active {
+  box-shadow: 1px 1px 0 var(--sg-ink);
+}
+
+.sg-util-btn.is-active {
+  background-color: var(--sg-forest);
+  border-color: var(--sg-ink);
+  color: var(--sg-paper);
+}
+
+.sg-util-btn--tour {
+  background-color: var(--accent-coin);
+  border-color: var(--sg-ink);
+  color: var(--sg-ink);
+  font-weight: 700;
+}
+
+.sg-util-btn--tour:hover {
+  background-color: #ffd05b;
+  border-color: var(--sg-ink);
+}
+
+.sg-hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--btn-min-size);
+  min-height: var(--btn-min-size);
+  padding: 0;
+  border: var(--border-ink);
+  border-radius: var(--btn-radius);
+  background-color: var(--bg-surface);
+  color: var(--sg-ink);
+  box-shadow: var(--shadow-tactile-xs);
+}
+
+.sg-hamburger:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--sg-ink);
+  box-shadow: var(--shadow-tactile-sm);
+}
+
+/* Mobile Navigation Drawer */
+.sg-mobile-menu {
+  display: none;
+  background-color: var(--bg-paper);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 16px 20px;
+}
+
+.sg-mobile-menu.is-open {
+  display: block;
+}
+
+.sg-mobile-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sg-mobile-nav a {
+  display: flex;
+  align-items: center;
+  min-width: var(--btn-min-size);
+  min-height: var(--btn-min-size);
+  padding: 10px 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--text-brand);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+
+.sg-mobile-nav a:hover {
+  background-color: var(--bg-subtle);
+}
+
+.sg-mobile-utils {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sg-mobile-utils .sg-util-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   OUR APPROACH — SOFT LINEN LEARNING PILLARS BAND
+   ========================================================================== */
+.sg-pillars-band {
+  background-color: var(--bg-band);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
+  padding: 64px 0;
+}
+
+.sg-band-header {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding-bottom: 24px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sg-band-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.sg-band-header h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  color: var(--text-brand);
+  overflow-wrap: anywhere;
+}
+
+.sg-band-header p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 62ch;
+  overflow-wrap: anywhere;
+}
+
+.sg-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sg-pillar-card {
+  background-color: var(--bg-surface);
+  border: var(--border-ink);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow-tactile-md);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sg-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sg-pillar-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-primary);
+}
+
+.sg-pillar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--btn-radius);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-muted);
+  color: var(--text-brand);
+  flex-shrink: 0;
+}
+
+.sg-pillar-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1875rem;
+  line-height: 1.28;
+  color: var(--text-brand);
+}
+
+.sg-pillar-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SPROUT FOREST FOOTER
+   ========================================================================== */
+.sg-footer {
+  background-color: var(--bg-footer);
+  color: var(--text-on-dark);
+  border-top: 1px solid var(--rule-dark);
+  padding: 36px 0;
+}
+
+.sg-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.sg-footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sg-footer-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--pill-radius);
+  background-color: var(--sg-paper);
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+}
+
+.sg-footer-logo {
+  width: 118px;
+  height: auto;
+}
+
+.sg-footer-summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--sg-forest-muted);
+  overflow-wrap: anywhere;
+}
+
+.sg-footer-summary strong {
+  color: var(--sg-paper);
+}
+
+.sg-back-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: var(--btn-min-size);
+  min-height: var(--btn-min-size);
+  padding: 0 18px;
+  border: 2px solid var(--sg-paper);
+  border-radius: var(--pill-radius);
+  background-color: var(--accent-coin);
+  color: var(--sg-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--sg-paper);
+}
+
+.sg-back-top-btn:hover {
+  background-color: #ffd05b;
+  box-shadow: 4px 4px 0 var(--sg-paper);
+}
+
+.sg-back-top-btn:active {
+  box-shadow: 1px 1px 0 var(--sg-paper);
+}
+
+.sg-back-top-btn:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--sg-paper);
+}
+
+/* ==========================================================================
+   MOTION (PREFERS-REDUCED-MOTION SAFE)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.calm-mode) .sg-nav-links a,
+  html:not(.calm-mode) .sg-util-btn,
+  html:not(.calm-mode) .sg-hamburger,
+  html:not(.calm-mode) .sg-back-top-btn {
+    transition:
+      background-color 0.2s var(--ease-ios),
+      border-color 0.2s var(--ease-ios),
+      color 0.2s var(--ease-ios),
+      transform 0.18s var(--ease-ios);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (MOBILE-FIRST & 320px SAFE)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .sg-nav-links,
+  .sg-nav-utils {
+    display: none;
+  }
+
+  .sg-hamburger {
+    display: inline-flex;
+  }
+
+  .sg-band-header {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sg-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .sg-shell-wrap {
+    padding: 0 16px;
+  }
+
+  .sg-topbar-inner {
+    padding: 8px 16px;
+    gap: 10px;
+  }
+
+  .sg-pillars-band {
+    padding: 48px 0;
+  }
+
+  .sg-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sg-footer-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sg-back-top-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .sg-shell-wrap {
+    padding: 0 12px;
+  }
+
+  .sg-topbar-inner {
+    padding: 6px 12px;
+    gap: 8px;
+  }
+}

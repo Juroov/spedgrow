@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SpedGrow — Making Financial Literacy a Family Affair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   SPEDGROW BRAND TOKENS (IMPECCABLE FLAT SWISS-EDITORIAL + WARM PLAYFULNESS)
+   ========================================================================== */
+:root {
+  --paper: #FAF8F4;
+  --linen: #F2EDE4;
+  --forest: #133C2B;
+  --meadow: #2D7D58;
+  --coin: #F5B731;
+  --sky: #2D8BD6;
+  --coral: #E85D4A;
+  --ink: #1C2521;
+  --moss: #4B5B53;
+  --forest-muted: #D6E4DC;
+  --white: #FFFFFF;
+
+  --rule-light: rgba(19, 60, 43, 0.12);
+  --rule-strong: rgba(19, 60, 43, 0.24);
+  --rule-dark: rgba(250, 248, 244, 0.16);
+
+  --font-display: 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-lexend: 'Lexend', system-ui, -apple-system, sans-serif;
+
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Global Dyslexia-Friendly Lexend Mode */
+html.lexend-mode body,
+html.lexend-mode p,
+html.lexend-mode li,
+html.lexend-mode a,
+html.lexend-mode button,
+html.lexend-mode input,
+html.lexend-mode select,
+html.lexend-mode textarea,
+html.lexend-mode label {
+  font-family: var(--font-lexend) !important;
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   BASE & ACCESSIBILITY
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+/* Tactile Press Feedback (Emil Kowalski) */
+.pressable {
+  transition: transform 0.16s var(--ease-ui), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.pressable:active { transform: scale(0.97); }
+
+/* ==========================================================================
+   STICKY NAVIGATION HEADER
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: rgba(250, 248, 244, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--moss);
+  padding: 0 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--forest);
+  border-bottom-color: var(--forest);
+}
+
+.nav-utils {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.util-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.util-btn:hover { background: var(--linen); border-color: var(--forest); }
+.util-btn.active { background: var(--forest); color: var(--paper); border-color: var(--forest); }
+
+.cta-nav {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--forest);
+  background: var(--coin);
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.cta-nav:hover { background: #e9a920; }
+
+.hamburger {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile Drawer */
+.mobile-menu {
+  display: none;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule-light);
+  padding: 16px 24px 24px;
+}
+
+.mobile-menu.open { display: block; }
+
+.mobile-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--forest);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.mobile-utils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ==========================================================================
+   BANDS & SHARED TYPOGRAPHY
+   ========================================================================== */
+.band {
+  padding: 88px 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.band-paper { background: var(--paper); color: var(--ink); }
+.band-linen { background: var(--linen); color: var(--ink); }
+.band-forest {
+  background: var(--forest);
+  color: var(--paper);
+  border-bottom-color: var(--rule-dark);
+}
+
+.band-header {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding-bottom: 28px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.band-forest .band-header { border-bottom-color: var(--rule-dark); }
+
+.band-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--meadow);
+}
+
+.band-forest .band-label { color: var(--coin); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.band-header h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.1;
+  color: var(--forest);
+  margin-bottom: 12px;
+}
+
+.band-forest .band-header h2 { color: var(--paper); }
+
+.band-header p {
+  margin: 0;
+  font-size: 17.5px;
+  color: var(--moss);
+  max-width: 62ch;
+}
+
+.band-forest .band-header p { color: var(--forest-muted); }
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--forest);
+  background: var(--forest);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15.5px;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--meadow); border-color: var(--meadow); }
+
+.btn-coin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--forest);
+  background: var(--coin);
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15.5px;
+  text-decoration: none;
+}
+.btn-coin:hover { background: #e8a820; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--forest);
+  background: transparent;
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.btn-outline:hover { background: var(--linen); }
+
+/* ==========================================================================
+   SLIDING-PILL SEGMENTED CONTROL
+   ========================================================================== */
+.seg {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: var(--linen);
+  border: 1px solid var(--rule-light);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.seg::-webkit-scrollbar { display: none; }
+.band-linen .seg { background: var(--paper); }
+
+.seg-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: 0;
+  background: var(--forest);
+  border-radius: 999px;
+  transition: transform 0.34s var(--ease-settle), width 0.34s var(--ease-settle);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.seg-btn {
+  position: relative;
+  z-index: 2;
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--moss);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.seg-btn.active { color: var(--paper); }
+.seg-btn:hover:not(.active) { color: var(--forest); }
+
+/* ==========================================================================
+   SECTION 1 · HERO BAND
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero-kicker {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--meadow);
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.07;
+  color: var(--forest);
+  margin-bottom: 20px;
+}
+
+.hero-sub {
+  font-size: 18.5px;
+  line-height: 1.65;
+  color: var(--moss);
+  max-width: 50ch;
+  margin: 0 0 32px;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Interactive Savings Sprout Widget (Flat, Clean Hairline) */
+.sprout-widget {
+  background: var(--linen);
+  border: 1px solid var(--rule-light);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.widget-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.widget-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--forest);
+}
+
+.sprout-canvas {
+  height: 176px;
+  background: var(--paper);
+  border: 1px solid var(--rule-light);
+  border-radius: 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.sprout-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.sprout-amount {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1;
+}
+
+.sprout-bar {
+  height: 16px;
+  background: var(--paper);
+  border: 1px solid var(--rule-light);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.sprout-fill {
+  height: 100%;
+  width: 35%;
+  background: var(--meadow);
+  transition: width 0.5s var(--ease-spring);
+}
+
+.coin-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.coin-btn {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--forest);
+  background: var(--coin);
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.coin-btn:hover { background: #e9a920; }
+
+/* ==========================================================================
+   SECTION 2 · OUR UNIQUE APPROACH
+   ========================================================================== */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.approach-item {
+  border-top: 2px solid var(--forest);
+  padding-top: 20px;
+}
+
+.approach-num {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--meadow);
+  margin-bottom: 14px;
+}
+
+.approach-item h3 {
+  font-size: 21px;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+
+.approach-item p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--moss);
+}
+
+/* ==========================================================================
+   SECTION 3 · LET'S MEET! WORKSHOPS & SCHOOL SOLUTIONS
+   ========================================================================== */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.workshop-list {
+  border-top: 1px solid var(--rule-light);
+}
+
+.workshop-row {
+  display: grid;
+  grid-template-columns: 72px 1.2fr 1fr 200px;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.workshop-row.hidden { display: none; }
+
+.workshop-row h3 {
+  font-size: 22px;
+  color: var(--forest);
+  margin-bottom: 6px;
+}
+
+.workshop-desc {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--moss);
+}
+
+.workshop-skills {
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.workshop-skills span {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--meadow);
+  margin-bottom: 4px;
+}
+
+.btn-inquire {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--forest);
+  background: transparent;
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  justify-self: end;
+}
+
+.btn-inquire:hover { background: var(--linen); }
+.btn-inquire.added {
+  background: var(--forest);
+  color: var(--paper);
+}
+
+.school-tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.school-track h3 {
+  font-size: 22px;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+
+.school-track p {
+  margin: 0 0 18px;
+  color: var(--moss);
+  font-size: 15.5px;
+}
+
+/* ==========================================================================
+   SECTION 4 · LET'S PLAY! LUNCHTIME CHALLENGE (DARK SPROUT FOREST BAND)
+   ========================================================================== */
+.game-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.game-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.game-item {
+  border: 1px solid var(--rule-dark);
+  border-radius: 16px;
+  background: rgba(250, 248, 244, 0.05);
+  padding: 20px 16px;
+  text-align: center;
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-item:hover {
+  background: rgba(250, 248, 244, 0.1);
+  border-color: var(--coin);
+}
+
+.game-item.selected {
+  background: var(--coin);
+  color: var(--forest);
+  border-color: var(--coin);
+}
+
+.gi-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.gi-meta {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.game-tray {
+  border: 1px solid var(--rule-dark);
+  border-radius: 20px;
+  padding: 28px;
+  background: rgba(250, 248, 244, 0.04);
+}
+
+.wallet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule-dark);
+  margin-bottom: 16px;
+}
+
+.wallet-num {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--coin);
+  line-height: 1;
+}
+
+.budget-meter {
+  height: 16px;
+  background: rgba(250, 248, 244, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.budget-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--coin);
+  transition: width 0.4s var(--ease-ui), background-color 0.25s ease;
+}
+
+.basket-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  min-height: 72px;
+}
+
+.basket-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule-dark);
+  font-size: 15px;
+}
+
+.pay-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pay-opt {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--rule-dark);
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.pay-opt.active {
+  background: var(--paper);
+  color: var(--forest);
+  border-color: var(--paper);
+}
+
+.game-feedback {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--rule-dark);
+  background: rgba(250, 248, 244, 0.08);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--paper);
+  margin-bottom: 16px;
+}
+
+.game-feedback.success {
+  background: var(--coin);
+  color: var(--forest);
+  border-color: var(--coin);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SECTION 5 · LET'S APP! BUDDING APP PREVIEW & FAQ
+   ========================================================================== */
+.app-preview-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.app-panel {
+  background: var(--paper);
+  border: 1px solid var(--rule-light);
+  border-radius: 20px;
+  padding: 32px;
+  margin-top: 20px;
+}
+
+.app-view.hidden { display: none; }
+
+.chore-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1px solid var(--rule-light);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.chore-btn:last-of-type { border-bottom: none; }
+
+.chore-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chore-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 2px solid var(--forest);
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.chore-btn.done .chore-box { background: var(--forest); }
+.chore-btn.done .chore-label { text-decoration: line-through; color: var(--moss); }
+
+.chore-reward {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--forest);
+  background: var(--coin);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Caregiver Controls */
+.caregiver-form {
+  display: grid;
+  grid-template-columns: 1fr 90px auto;
+  gap: 10px;
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+.text-input {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 15px;
+}
+
+.habit-row {
+  margin-bottom: 14px;
+}
+
+.habit-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.habit-bar {
+  height: 10px;
+  background: var(--linen);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.habit-fill {
+  height: 100%;
+  background: var(--meadow);
+}
+
+/* FAQ Accordion */
+.faq-list {
+  border-top: 1px solid var(--rule-light);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.faq-btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 16px 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--forest);
+}
+
+.faq-icon {
+  font-size: 20px;
+  font-weight: 700;
+  transition: transform 0.25s var(--ease-ui);
+}
+
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+
+.faq-answer {
+  display: none;
+  padding: 0 0 18px;
+  font-size: 15px;
+  color: var(--moss);
+}
+
+.faq-item.open .faq-answer { display: block; }
+
+/* ==========================================================================
+   SECTION 6 · COMMUNITY STORIES & TESTIMONIALS
+   ========================================================================== */
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 48px;
+  border-top: 1px solid var(--rule-light);
+}
+
+.story-item {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.story-quote {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.story-author {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--forest);
+}
+
+.story-role {
+  font-size: 13.5px;
+  color: var(--moss);
+}
+
+/* ==========================================================================
+   SECTION 7 · SAY HI! BOOK A CALL & FOOTER (DARK SPROUT FOREST BAND)
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.contact-info p {
+  color: var(--forest-muted);
+  font-size: 16.5px;
+  margin: 0 0 24px;
+}
+
+.contact-details {
+  border-top: 1px solid var(--rule-dark);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15.5px;
+}
+
+.contact-details a {
+  color: var(--coin);
+  text-decoration: none;
+  font-weight: 700;
+}
+.contact-details a:hover { text-decoration: underline; }
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--paper);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--rule-dark);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.field textarea { min-height: 104px; resize: vertical; }
+
+.selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 36px;
+  align-items: center;
+}
+
+.chip-tag {
+  background: var(--coin);
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-success {
+  display: none;
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--coin);
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.form-success.show { display: block; }
+
+/* Footer */
+.site-footer {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule-dark);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  color: var(--forest-muted);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-nav a {
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 700;
+}
+.footer-nav a:hover { color: var(--coin); }
+
+/* ==========================================================================
+   SONNER-STYLE STACKED TOAST SYSTEM
+   ========================================================================== */
+#toastStack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--rule-dark);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  animation: toastIn 0.28s var(--ease-ui) forwards;
+}
+
+.toast.out { animation: toastOut 0.22s ease forwards; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+/* ==========================================================================
+   CALM MODE & REDUCED MOTION
+   ========================================================================== */
+html.calm-mode *, html.calm-mode *::before, html.calm-mode *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 980px) {
+  .nav-links, .nav-utils { display: none; }
+  .hamburger { display: inline-flex; }
+  .hero-grid, .band-header, .school-tracks, .game-layout, .app-preview-grid, .stories-grid, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .approach-grid { grid-template-columns: repeat(2, 1fr); }
+  .workshop-row { grid-template-columns: 60px 1fr; }
+  .workshop-skills { grid-column: 1 / -1; }
+  .btn-inquire { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (max-width: 640px) {
+  .band { padding: 64px 0; }
+  .approach-grid, .game-items, .form-row-2, .caregiver-form { grid-template-columns: 1fr; }
+  .wrap { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sticky Navigation Header -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#hero" class="brand-link" aria-label="SpedGrow Home">
+      <svg width="144" height="40" viewBox="0 0 185 50" fill="none" aria-hidden="true">
+        <circle cx="24" cy="28" r="16" fill="#F5B731" stroke="#133C2B" stroke-width="2.6"/>
+        <circle cx="19" cy="25" r="1.9" fill="#133C2B"/>
+        <circle cx="29" cy="25" r="1.9" fill="#133C2B"/>
+        <path d="M18 31C20.5 34.5 27.5 34.5 30 31" stroke="#133C2B" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 12C24 12 22 4 14 5C14 12 20 13 24 12Z" fill="#2D7D58" stroke="#133C2B" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 12C24 12 27 3 35 6C34 13 27 14 24 12Z" fill="#2D7D58" stroke="#133C2B" stroke-width="2" stroke-linejoin="round"/>
+        <text x="50" y="35" font-family="Fredoka, sans-serif" font-weight="700" font-size="27" fill="#133C2B">SpedGrow</text>
+      </svg>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#approach">Approach</a>
+      <a href="#workshops">Workshops</a>
+      <a href="#play">Play!</a>
+      <a href="#app">BuddINg App</a>
+      <a href="#stories">Stories</a>
+      <a href="#contact">Say Hi!</a>
+    </nav>
+
+    <div class="nav-utils">
+      <button type="button" class="util-btn pressable" id="calmBtn" aria-pressed="false">Calm Mode</button>
+      <button type="button" class="util-btn pressable" id="lexendBtn" aria-pressed="false">Lexend</button>
+      <a href="#contact" class="cta-nav pressable">Book a Call</a>
+    </div>
+
+    <button type="button" class="hamburger pressable" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#133C2B" stroke-width="2.5" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#approach" class="m-link">Approach</a>
+    <a href="#workshops" class="m-link">Workshops</a>
+    <a href="#play" class="m-link">Play!</a>
+    <a href="#app" class="m-link">BuddINg App</a>
+    <a href="#stories" class="m-link">Stories</a>
+    <a href="#contact" class="m-link">Say Hi!</a>
+    <div class="mobile-utils">
+      <button type="button" class="util-btn pressable" id="calmBtnMob" aria-pressed="false">Calm Mode</button>
+      <button type="button" class="util-btn pressable" id="lexendBtnMob" aria-pressed="false">Lexend</button>
+      <a href="#contact" class="cta-nav pressable m-link">Book a Call</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ========================================================================
+     SECTION 1 · HERO BAND (WARM PAPER #FAF8F4)
+     ======================================================================== -->
+<section id="hero" class="band band-paper hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-kicker">Singapore Social Enterprise · Financial Independence</div>
+      <h1>Making financial literacy a family affair.</h1>
+      <p class="hero-sub">Hands-on workshops, visual workbooks, and the BuddINg app helping children and individuals with special needs build everyday money confidence and independence.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary pressable">Book a Workshop Call</a>
+        <a href="#play" class="btn-coin pressable">Play Wise Purchase Game</a>
+      </div>
+    </div>
+
+    <!-- Interactive Hero Specimen: My First $100 Savings Sprout -->
+    <div class="sprout-widget" aria-label="My First $100 Interactive Savings Sprout">
+      <div class="widget-top">
+        <span class="widget-title">My First $100 · Savings Sprout</span>
+        <button type="button" id="resetSproutBtn" class="util-btn pressable" style="min-height:36px;padding:0 12px;font-size:12px;">Reset</button>
+      </div>
+
+      <div class="sprout-canvas">
+        <svg width="144" height="152" viewBox="0 0 144 152" fill="none" role="img" aria-label="Growing Coin Sprout in Pot">
+          <!-- Terracotta Pot -->
+          <path d="M44 114h56l-6 30H50l-6-30Z" fill="#E85D4A" stroke="#133C2B" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="38" y="104" width="68" height="12" rx="4" fill="#E85D4A" stroke="#133C2B" stroke-width="3"/>
+          <!-- Growing Sprout -->
+          <g id="heroSprout" style="transform-origin:72px 104px;transition:transform 0.5s var(--ease-spring);transform:scale(0.66);">
+            <path d="M72 104V48" stroke="#133C2B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M72 78C72 78 44 76 41 56C60 56 69 68 72 78Z" fill="#2D7D58" stroke="#133C2B" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M72 64C72 64 100 62 103 42C84 42 75 54 72 64Z" fill="#2D7D58" stroke="#133C2B" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="72" cy="28" r="20" fill="#F5B731" stroke="#133C2B" stroke-width="3"/>
+            <circle cx="66" cy="25" r="2.2" fill="#133C2B"/><circle cx="78" cy="25" r="2.2" fill="#133C2B"/>
+            <path d="M64 32C67 36 77 36 80 32" stroke="#133C2B" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="sprout-readout">
+        <div class="sprout-amount tabular">$<span id="heroAmt">35</span> <span style="font-size:18px;color:var(--moss);">/ $100</span></div>
+        <span id="heroGoalNote" class="tabular" style="font-weight:700;font-size:14px;color:var(--meadow);">$65 to go!</span>
+      </div>
+
+      <div class="sprout-bar">
+        <div class="sprout-fill" id="heroFill"></div>
+      </div>
+
+      <div class="coin-row">
+        <button type="button" class="coin-btn pressable" data-sprout-add="5">+$5</button>
+        <button type="button" class="coin-btn pressable" data-sprout-add="10">+$10</button>
+        <button type="button" class="coin-btn pressable" data-sprout-add="20">+$20</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     SECTION 2 · OUR UNIQUE APPROACH (SOFT LINEN #F2EDE4)
+     ======================================================================== -->
+<section id="approach" class="band band-linen">
+  <div class="wrap">
+    <div class="band-header">
+      <span class="band-label">Our Approach</span>
+      <div>
+        <h2>Calm, practical learning built for real life.</h2>
+        <p>We partner with families, educators, and communities across Singapore to make financial skills approachable, repeatable, and joyful.</p>
+      </div>
+    </div>
+
+    <div class="approach-grid">
+      <div class="approach-item">
+        <div class="approach-num tabular">01</div>
+        <h3>Real-World First</h3>
+        <p>Every lesson mirrors everyday Singapore spaces—supermarkets, food courts, classrooms, homes, and community transit hubs.</p>
+      </div>
+      <div class="approach-item">
+        <div class="approach-num tabular">02</div>
+        <h3>Play With Purpose</h3>
+        <p>Interactive games and hands-on props build genuine confidence, sound decision-making, and practical independence.</p>
+      </div>
+      <div class="approach-item">
+        <div class="approach-num tabular">03</div>
+        <h3>Step-by-Step Support</h3>
+        <p>Clear visual prompts, guided routines, calm repetition, and manageable task breakdowns reduce cognitive overwhelm.</p>
+      </div>
+      <div class="approach-item">
+        <div class="approach-num tabular">04</div>
+        <h3>Built for Diverse Learners</h3>
+        <p>Flexibly adaptable for neurotypical classrooms, SPED schools, caregiver groups, and community organisations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     SECTION 3 · LET'S MEET! WORKSHOPS & SCHOOL SOLUTIONS (WARM PAPER #FAF8F4)
+     ======================================================================== -->
+<section id="workshops" class="band band-paper">
+  <div class="wrap">
+    <div class="band-header">
+      <span class="band-label">Let's Meet!</span>
+      <div>
+        <h2>Workshops &amp; School Solutions</h2>
+        <p>Select any workshop to add it directly to your booking inquiry below. Every session includes visual workbooks and caregiver takeaways.</p>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="seg" id="progSeg" role="tablist" aria-label="Filter Programs">
+        <div class="seg-pill"></div>
+        <button type="button" class="seg-btn active" data-filter="all">All Programs</button>
+        <button type="button" class="seg-btn" data-filter="families">For Families</button>
+        <button type="button" class="seg-btn" data-filter="schools">For Schools</button>
+      </div>
+    </div>
+
+    <div class="workshop-list" id="workshopList">
+      <!-- Workshop 1 -->
+      <div class="workshop-row" data-cat="families schools">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <path d="M10 24h36l-4 21H14l-4-21Z" stroke="#133C2B" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M19 24l6-12M37 24l-6-12" stroke="#133C2B" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="28" cy="34" r="6" fill="#F5B731" stroke="#133C2B" stroke-width="2.5"/>
+        </svg>
+        <div>
+          <h3>Making A Wise Purchase</h3>
+          <p class="workshop-desc">Hands-on shopping practice covering price tags, comparing items, paying with cash or cards, and checking change.</p>
+        </div>
+        <div class="workshop-skills">
+          <span>Target Skills</span>
+          Cash &amp; cashless independence
+        </div>
+        <button type="button" class="btn-inquire pressable" data-workshop="Making A Wise Purchase">Add to Inquiry</button>
+      </div>
+
+      <!-- Workshop 2 -->
+      <div class="workshop-row" data-cat="families schools">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <rect x="8" y="10" width="40" height="30" rx="6" stroke="#2D8BD6" stroke-width="3"/>
+          <path d="M8 25h40M17 33h3M36 33h3M16 40v5M40 40v5" stroke="#2D8BD6" stroke-width="3" stroke-linecap="round"/>
+          <rect x="22" y="15" width="12" height="6" rx="2" fill="#F5B731"/>
+        </svg>
+        <div>
+          <h3>Travelling Skills</h3>
+          <p class="workshop-desc">Navigating buses and MRT stations with visual routines, topping up transit cards, and paying fares safely.</p>
+        </div>
+        <div class="workshop-skills">
+          <span>Target Skills</span>
+          Modes of transport &amp; paying fares
+        </div>
+        <button type="button" class="btn-inquire pressable" data-workshop="Travelling Skills">Add to Inquiry</button>
+      </div>
+
+      <!-- Workshop 3 -->
+      <div class="workshop-row" data-cat="families">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <rect x="14" y="20" width="28" height="28" rx="6" stroke="#133C2B" stroke-width="3"/>
+          <path d="M18 14h20v6H18z" fill="#2D7D58" stroke="#133C2B" stroke-width="2.5"/>
+          <circle cx="28" cy="34" r="7" fill="#F5B731" stroke="#133C2B" stroke-width="2.5"/>
+        </svg>
+        <div>
+          <h3>My First $100</h3>
+          <p class="workshop-desc">Turning small, consistent savings into a celebratory milestone using visual trackers and family check-ins.</p>
+        </div>
+        <div class="workshop-skills">
+          <span>Target Skills</span>
+          Value of savings &amp; achieving goals
+        </div>
+        <button type="button" class="btn-inquire pressable" data-workshop="My First $100">Add to Inquiry</button>
+      </div>
+
+      <!-- Workshop 4 -->
+      <div class="workshop-row" data-cat="schools families">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <circle cx="28" cy="28" r="20" stroke="#133C2B" stroke-width="3"/>
+          <path d="M28 8v20h20A20 20 0 0 0 28 8Z" fill="#F5B731" stroke="#133C2B" stroke-width="2.5"/>
+          <path d="M28 28L14 42A20 20 0 0 0 48 28H28Z" fill="#E85D4A" stroke="#133C2B" stroke-width="2.5"/>
+        </svg>
+        <div>
+          <h3>My First Budget</h3>
+          <p class="workshop-desc">Sorting needs versus wants clearly, planning weekly allowances, and making balanced spending choices.</p>
+        </div>
+        <div class="workshop-skills">
+          <span>Target Skills</span>
+          Managing needs vs. wants
+        </div>
+        <button type="button" class="btn-inquire pressable" data-workshop="My First Budget">Add to Inquiry</button>
+      </div>
+    </div>
+
+    <!-- School Tracks -->
+    <div class="school-tracks">
+      <div class="school-track">
+        <h3>Neurotypical Schools</h3>
+        <p>Enrichment modules and assembly workshops designed for primary and secondary students to build empathy, smart spending, and saving habits.</p>
+        <button type="button" class="btn-outline pressable brochure-btn" data-track="Neurotypical Schools Brochure">Request School Brochure</button>
+      </div>
+      <div class="school-track">
+        <h3>Neurodiverse &amp; SPED Schools</h3>
+        <p>Differentiated, sensory-friendly curricula with tactile visual schedules, caregiver alignment sheets, and educator facilitation guides.</p>
+        <button type="button" class="btn-outline pressable brochure-btn" data-track="Neurodiverse & SPED Schools Brochure">Request School Brochure</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     SECTION 4 · LET'S PLAY! LUNCHTIME CHALLENGE (SPROUT FOREST #133C2B)
+     ======================================================================== -->
+<section id="play" class="band band-forest">
+  <div class="wrap">
+    <div class="band-header">
+      <span class="band-label">Let's Play!</span>
+      <div>
+        <h2>Making A Wise Purchase — Lunchtime Challenge</h2>
+        <p>You have $10.00 in your wallet. Pick 1 main dish and 1 drink, stay within budget, and save at least $2.00 for your savings jar!</p>
+      </div>
+    </div>
+
+    <div class="game-layout">
+      <!-- Shop Items -->
+      <div class="game-items" id="gameItems">
+        <button type="button" class="game-item pressable" data-id="rice" data-name="Chicken Rice" data-price="4.50" data-type="main">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M8 26h32c0 9-7 14-16 14S8 35 8 26Z" fill="#FAF8F4" stroke="#133C2B" stroke-width="2.5"/>
+            <path d="M12 26c2-7 8-10 12-10s10 3 12 10H12Z" fill="#F5B731" stroke="#133C2B" stroke-width="2.5"/>
+          </svg>
+          <span class="gi-name">Chicken Rice</span>
+          <span class="gi-meta tabular">$4.50 · Main</span>
+        </button>
+
+        <button type="button" class="game-item pressable" data-id="milo" data-name="Milo Dinosaur" data-price="2.50" data-type="drink">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M15 16h18l-2 24H17l-2-24Z" fill="#E85D4A" stroke="#133C2B" stroke-width="2.5"/>
+            <path d="M26 16l3-8h5" stroke="#FAF8F4" stroke-width="2.8" stroke-linecap="round"/>
+          </svg>
+          <span class="gi-name">Milo Dinosaur</span>
+          <span class="gi-meta tabular">$2.50 · Drink</span>
+        </button>
+
+        <button type="button" class="game-item pressable" data-id="apple" data-name="Fresh Apple" data-price="1.50" data-type="snack">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="28" r="12" fill="#E85D4A" stroke="#133C2B" stroke-width="2.5"/>
+            <path d="M24 16c0-4 3-7 7-7" stroke="#2D7D58" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="gi-name">Fresh Apple</span>
+          <span class="gi-meta tabular">$1.50 · Snack</span>
+        </button>
+
+        <button type="button" class="game-item pressable" data-id="toy" data-name="Toy Keychain" data-price="5.00" data-type="want">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="14" r="6" stroke="#F5B731" stroke-width="3"/>
+            <rect x="15" y="22" width="18" height="18" rx="5" fill="#2D8BD6" stroke="#133C2B" stroke-width="2.5"/>
+          </svg>
+          <span class="gi-name">Toy Keychain</span>
+          <span class="gi-meta tabular">$5.00 · Want</span>
+        </button>
+
+        <button type="button" class="game-item pressable" data-id="water" data-name="Water Bottle" data-price="1.00" data-type="drink">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect x="17" y="15" width="14" height="25" rx="4" fill="#2D8BD6" stroke="#133C2B" stroke-width="2.5"/>
+            <rect x="20" y="9" width="8" height="6" rx="2" fill="#FAF8F4" stroke="#133C2B" stroke-width="2.2"/>
+          </svg>
+          <span class="gi-name">Water Bottle</span>
+          <span class="gi-meta tabular">$1.00 · Drink</span>
+        </button>
+
+        <button type="button" class="game-item pressable" data-id="cupcake" data-name="Cupcake" data-price="3.50" data-type="snack">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M14 26h20l-3 14H17l-3-14Z" fill="#F5B731" stroke="#133C2B" stroke-width="2.5"/>
+            <path d="M12 26c0-7 6-11 12-11s12 4 12 11H12Z" fill="#FAF8F4" stroke="#133C2B" stroke-width="2.5"/>
+          </svg>
+          <span class="gi-name">Cupcake</span>
+          <span class="gi-meta tabular">$3.50 · Snack</span>
+        </button>
+      </div>
+
+      <!-- Basket & Wallet -->
+      <div class="game-tray">
+        <div class="wallet-row">
+          <div>
+            <div style="font-size:13px;color:var(--forest-muted);font-weight:700;">Wallet Remaining</div>
+            <div class="wallet-num tabular" id="walletLeft">$10.00</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:13px;color:var(--forest-muted);font-weight:700;">Total Spent</div>
+            <div class="tabular" id="walletSpent" style="font-family:var(--font-display);font-size:22px;font-weight:700;">$0.00</div>
+          </div>
+        </div>
+
+        <div class="budget-meter">
+          <div class="budget-fill" id="budgetFill"></div>
+        </div>
+
+        <ul class="basket-list" id="basketList">
+          <li style="color:var(--forest-muted);border:none;">Tap items on the left to add them to your lunch tray.</li>
+        </ul>
+
+        <div class="pay-toggle" role="group" aria-label="Payment Method">
+          <button type="button" class="pay-opt pressable active" data-pay="EZ-Link / Card">Tap EZ-Link / Card</button>
+          <button type="button" class="pay-opt pressable" data-pay="Cash">Pay Cash</button>
+        </div>
+
+        <div class="game-feedback" id="gameFeedback" role="status">
+          Goal: Pick 1 Main + 1 Drink, and keep at least $2.00 saved!
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button type="button" id="checkoutBtn" class="btn-coin pressable" style="flex:1;">Check Out</button>
+          <button type="button" id="clearGameBtn" class="pay-opt pressable" style="padding:0 16px;">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     SECTION 5 · LET'S APP! BUDDING APP PREVIEW (SOFT LINEN #F2EDE4)
+     ======================================================================== -->
+<section id="app" class="band band-linen">
+  <div class="wrap">
+    <div class="band-header">
+      <span class="band-label">Let's App!</span>
+      <div>
+        <h2>Meet BuddINg — Safe Money Practice</h2>
+        <p>Children earn, save, and spend virtual funds in a calm, guided environment while caregivers set limits and celebrate progress.</p>
+      </div>
+    </div>
+
+    <div class="app-preview-grid">
+      <div>
+        <div class="seg" id="appSeg" role="tablist" aria-label="BuddINg App Views">
+          <div class="seg-pill"></div>
+          <button type="button" class="seg-btn active" data-view="child">Child Wallet View</button>
+          <button type="button" class="seg-btn" data-view="caregiver">Caregiver Dashboard</button>
+        </div>
+
+        <div class="app-panel">
+          <!-- Child Wallet View -->
+          <div class="app-view" id="viewChild">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--rule-light);margin-bottom:16px;">
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--moss);">Virtual Balance</div>
+                <div class="tabular" style="font-family:var(--font-display);font-size:38px;font-weight:700;color:var(--forest);line-height:1;">$<span id="childBalance">18.00</span></div>
+              </div>
+              <span class="tabular" style="font-size:13.5px;font-weight:700;color:var(--meadow);">Daily Limit: $<span id="childLimitEcho">20</span></span>
+            </div>
+
+            <h3 style="font-size:18px;color:var(--forest);margin-bottom:8px;">Today's Tasks</h3>
+            <div id="choreList">
+              <button type="button" class="chore-btn pressable" data-reward="2">
+                <span class="chore-left"><span class="chore-box"></span><span class="chore-label">Pack school bag</span></span>
+                <span class="chore-reward tabular">+$2</span>
+              </button>
+              <button type="button" class="chore-btn pressable" data-reward="3">
+                <span class="chore-left"><span class="chore-box"></span><span class="chore-label">Help set dinner table</span></span>
+                <span class="chore-reward tabular">+$3</span>
+              </button>
+              <button type="button" class="chore-btn pressable" data-reward="2">
+                <span class="chore-left"><span class="chore-box"></span><span class="chore-label">Sort laundry</span></span>
+                <span class="chore-reward tabular">+$2</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Caregiver Dashboard -->
+          <div class="app-view hidden" id="viewCaregiver">
+            <h3 style="font-size:19px;color:var(--forest);margin-bottom:14px;">Caregiver Controls</h3>
+
+            <div style="margin-bottom:24px;">
+              <label for="limitSlider" style="display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px;">
+                <span>Daily Virtual Spending Limit</span>
+                <span class="tabular" style="color:var(--forest);">$<span id="limitVal">20</span></span>
+              </label>
+              <input type="range" id="limitSlider" min="5" max="50" step="5" value="20" style="width:100%;accent-color:var(--forest);">
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <label for="newTaskTitle" style="display:block;font-weight:700;font-size:15px;">Issue New Task to Child Wallet</label>
+              <form id="addTaskForm" class="caregiver-form">
+                <input type="text" id="newTaskTitle" class="text-input" placeholder="e.g., Water the plants" required aria-label="Task name">
+                <input type="number" id="newTaskReward" class="text-input tabular" min="1" max="20" value="2" required aria-label="Reward in dollars">
+                <button type="submit" class="btn-primary pressable" style="min-height:46px;padding:0 18px;">Add</button>
+              </form>
+            </div>
+
+            <h3 style="font-size:16px;color:var(--forest);margin-bottom:12px;">Weekly Habit Progress</h3>
+            <div class="habit-row">
+              <div class="habit-top"><span>Saving Consistency</span><span class="tabular">80%</span></div>
+              <div class="habit-bar"><div class="habit-fill" style="width:80%;"></div></div>
+            </div>
+            <div class="habit-row">
+              <div class="habit-top"><span>Needs vs. Wants Sorting</span><span class="tabular">90%</span></div>
+              <div class="habit-bar"><div class="habit-fill" style="width:90%;background:var(--sky);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BuddINg FAQ Accordion -->
+      <div>
+        <h3 style="font-size:22px;color:var(--forest);margin-bottom:16px;">BuddINg App FAQs</h3>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>Can caregivers set spending limits?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">Yes. Caregivers can adjust daily or weekly virtual spending limits anytime from the Caregiver Dashboard, giving children safe room to practice decisions.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Is BuddINg for virtual practice or real store purchases?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">BuddINg uses virtual funds so children can practice earning, saving, and budgeting without real-world financial risk before transitioning to real cash or cards.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>What happens if a practice card is lost?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">Because balances are stored securely in the family's BuddINg account, caregivers can pause or replace a practice card instantly without losing any saved progress.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Are there free and premium plans?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">Yes. Families can start with our free core wallet and chore tracker, with optional premium packs for extra visual scenarios and school-home syncing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     SECTION 6 · COMMUNITY STORIES & TESTIMONIALS (WARM PAPER #FAF8F4)
+     ======================================================================== -->
+<section id="stories" class="band band-paper">
+  <div class="wrap">
+    <div class="band-header">
+      <span class="band-label">Community Stories</span>
+      <div>
+        <h2>Trusted by families, teachers, and care partners.</h2>
+        <p>Real reflections from parents, special-education teachers, and community organisations across Singapore.</p>
+      </div>
+    </div>
+
+    <div class="stories-grid">
+      <article class="story-item">
+        <p class="story-quote">“SpedGrow's workshops broke down everyday purchasing into clear, manageable steps. Our residents felt genuinely proud paying at the counter on their own.”</p>
+        <div>
+          <div class="story-author">Manager</div>
+          <div class="story-role">Catholic Welfare Services</div>
+        </div>
+      </article>
+
+      <article class="story-item">
+        <p class="story-quote">“The visual prompts and hands-on games kept our students engaged from start to finish. It connects classroom maths directly to real life.”</p>
+        <div>
+          <div class="story-author">Teacher</div>
+          <div class="story-role">APSN Katong School</div>
+        </div>
+      </article>
+
+      <article class="story-item">
+        <p class="story-quote">“For the first time, talking about saving and budgeting at home feels fun instead of stressful. My child now reminds me to check prices before we buy.”</p>
+        <div>
+          <div class="story-author">Amanda T.</div>
+          <div class="story-role">Parent</div>
+        </div>
+      </article>
+
+      <article class="story-item">
+        <p class="story-quote">“The My Wise Purchase workbook is clear, uncluttered, and easy to revisit every weekend. We use the step-by-step checklist before every supermarket trip.”</p>
+        <div>
+          <div class="story-author">Parent Review</div>
+          <div class="story-role">My Wise Purchase Workbook</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     SECTION 7 · SAY HI! BOOK A CALL & FOOTER (SPROUT FOREST #133C2B)
+     ======================================================================== -->
+<section id="contact" class="band band-forest" style="padding-bottom:48px;">
+  <div class="wrap">
+    <div class="band-header">
+      <span class="band-label">Say Hi!</span>
+      <div>
+        <h2>Book A Call With Us!</h2>
+        <p>Whether you're a parent, educator, or community partner, we'd love to plan a workshop or share our visual workbooks with you.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>Have a question about adapting a workshop for your learner's needs, bringing SpedGrow to your school, or trying the BuddINg app? Reach out directly or send us a note.</p>
+        <div class="contact-details">
+          <div>Email: <a href="mailto:info@spedgrow.com">info@spedgrow.com</a></div>
+          <div>Phone / WhatsApp: <a href="tel:+6588876735" class="tabular">+65-8887 6735</a></div>
+          <div>Location: Singapore</div>
+        </div>
+      </div>
+
+      <div>
+        <form id="bookingForm" class="booking-form">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fName">Your Name</label>
+              <input type="text" id="fName" required placeholder="e.g., Rachel Lim">
+            </div>
+            <div class="field">
+              <label for="fEmail">Email Address</label>
+              <input type="email" id="fEmail" required placeholder="name@example.com">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fRole">I am a...</label>
+            <select id="fRole" required>
+              <option value="Parent / Caregiver">Parent / Caregiver</option>
+              <option value="Educator / School">Educator / School</option>
+              <option value="Corporate / Community Partner">Corporate / Community Partner</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Selected Workshops &amp; Inquiries</label>
+            <div class="selected-chips" id="selectedChips">
+              <span style="font-size:14px;color:var(--forest-muted);">None selected yet — tap "Add to Inquiry" on any workshop above.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fMsg">Message or Learner Notes</label>
+            <textarea id="fMsg" placeholder="Tell us about your learners, preferred dates, or questions..."></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="btn-coin pressable">Send Inquiry &amp; Book Call</button>
+          </div>
+        </form>
+
+        <div class="form-success" id="formSuccess" role="status">
+          Thank you! Your inquiry has been received. Our Singapore team will follow up at your email within 2 working days.
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <svg width="118" height="32" viewBox="0 0 185 50" fill="none" aria-hidden="true">
+          <circle cx="24" cy="28" r="16" fill="#F5B731" stroke="#FAF8F4" stroke-width="2.6"/>
+          <circle cx="19" cy="25" r="1.9" fill="#133C2B"/><circle cx="29" cy="25" r="1.9" fill="#133C2B"/>
+          <path d="M18 31C20.5 34.5 27.5 34.5 30 31" stroke="#133C2B" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M24 12C24 12 22 4 14 5C14 12 20 13 24 12Z" fill="#2D7D58" stroke="#FAF8F4" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 12C24 12 27 3 35 6C34 13 27 14 24 12Z" fill="#FAF8F4" stroke="#133C2B" stroke-width="2" stroke-linejoin="round"/>
+          <text x="50" y="35" font-family="Fredoka, sans-serif" font-weight="700" font-size="27" fill="#FAF8F4">SpedGrow</text>
+        </svg>
+        <span>© 2026 SpedGrow Singapore</span>
+      </div>
+
+      <div class="footer-nav">
+        <a href="#approach">Approach</a>
+        <a href="#workshops">Workshops</a>
+        <a href="#play">Play!</a>
+        <a href="#app">BuddINg</a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<div id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+/* ==========================================================================
+   SONNER-STYLE TOAST SYSTEM
+   ========================================================================== */
+const toastStack = document.getElementById('toastStack');
+function showToast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  toastStack.appendChild(el);
+  while (toastStack.children.length > 3) toastStack.firstElementChild.remove();
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 220);
+  }, 2400);
+}
+
+/* ==========================================================================
+   SLIDING-PILL SEGMENTED CONTROLS
+   ========================================================================== */
+function initSeg(id, onChange) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const pill = el.querySelector('.seg-pill');
+  const btns = [...el.querySelectorAll('.seg-btn')];
+
+  function place(btn) {
+    pill.style.width = btn.offsetWidth + 'px';
+    pill.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+  }
+
+  btns.forEach(b => {
+    b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      place(b);
+      onChange(b);
+    });
+  });
+
+  const active = el.querySelector('.seg-btn.active') || btns[0];
+  if (active) requestAnimationFrame(() => place(active));
+  window.addEventListener('resize', () => {
+    const cur = el.querySelector('.seg-btn.active');
+    if (cur) place(cur);
+  });
+}
+
+/* ==========================================================================
+   ACCESSIBILITY TOGGLES (CALM MODE & LEXEND) + MOBILE MENU
+   ========================================================================== */
+function toggleCalm() {
+  const on = document.documentElement.classList.toggle('calm-mode');
+  ['calmBtn', 'calmBtnMob'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) { b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); }
+  });
+  showToast(on ? 'Calm Mode enabled (motion reduced)' : 'Calm Mode disabled');
+}
+
+function toggleLexend() {
+  const on = document.documentElement.classList.toggle('lexend-mode');
+  ['lexendBtn', 'lexendBtnMob'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) { b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); }
+  });
+  showToast(on ? 'Lexend reading font enabled' : 'Nunito body font restored');
+}
+
+document.getElementById('calmBtn').addEventListener('click', toggleCalm);
+document.getElementById('calmBtnMob').addEventListener('click', toggleCalm);
+document.getElementById('lexendBtn').addEventListener('click', toggleLexend);
+document.getElementById('lexendBtnMob').addEventListener('click', toggleLexend);
+
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+document.querySelectorAll('.m-link').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* ==========================================================================
+   SECTION 1 · HERO INTERACTIVE SAVINGS SPROUT
+   ========================================================================== */
+let heroSaved = 35;
+const heroAmt = document.getElementById('heroAmt');
+const heroFill = document.getElementById('heroFill');
+const heroGoalNote = document.getElementById('heroGoalNote');
+const heroSprout = document.getElementById('heroSprout');
+
+function renderHeroSprout(celebrate) {
+  heroAmt.textContent = heroSaved;
+  heroFill.style.width = heroSaved + '%';
+  const sc = 0.56 + (heroSaved / 100) * 0.48;
+  heroSprout.style.transform = `scale(${sc.toFixed(2)})`;
+  if (heroSaved >= 100) {
+    heroGoalNote.textContent = 'Goal reached! $100 saved!';
+    if (celebrate) showToast('Hooray! You reached My First $100!');
+  } else {
+    heroGoalNote.textContent = `$${100 - heroSaved} to go!`;
+  }
+}
+
+document.querySelectorAll('[data-sprout-add]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (heroSaved >= 100) {
+      showToast('Already at $100 — tap Reset to play again.');
+      return;
+    }
+    heroSaved = Math.min(100, heroSaved + Number(btn.dataset.sproutAdd));
+    renderHeroSprout(true);
+  });
+});
+
+document.getElementById('resetSproutBtn').addEventListener('click', () => {
+  heroSaved = 35;
+  renderHeroSprout(false);
+  showToast('Savings sprout reset to $35');
+});
+renderHeroSprout(false);
+
+/* ==========================================================================
+   SECTION 3 · WORKSHOPS FILTER & INQUIRY SYNC
+   ========================================================================== */
+initSeg('progSeg', btn => {
+  const f = btn.dataset.filter;
+  document.querySelectorAll('#workshopList .workshop-row').forEach(row => {
+    row.classList.toggle('hidden', f !== 'all' && !row.dataset.cat.includes(f));
+  });
+});
+
+const selectedWorkshops = new Set();
+const selectedChips = document.getElementById('selectedChips');
+
+function renderChips() {
+  if (selectedWorkshops.size === 0) {
+    selectedChips.innerHTML = '<span style="font-size:14px;color:var(--forest-muted);">None selected yet — tap "Add to Inquiry" on any workshop above.</span>';
+    return;
+  }
+  selectedChips.innerHTML = [...selectedWorkshops].map(w => `<span class="chip-tag">${w}</span>`).join('');
+}
+
+document.querySelectorAll('.btn-inquire').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const name = btn.dataset.workshop;
+    if (selectedWorkshops.has(name)) {
+      selectedWorkshops.delete(name);
+      btn.classList.remove('added');
+      btn.textContent = 'Add to Inquiry';
+      showToast(`Removed "${name}" from inquiry`);
+    } else {
+      selectedWorkshops.add(name);
+      btn.classList.add('added');
+      btn.textContent = 'Added to Inquiry';
+      showToast(`Added "${name}" to your booking form`);
+    }
+    renderChips();
+  });
+});
+
+document.querySelectorAll('.brochure-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const track = btn.dataset.track;
+    selectedWorkshops.add(track);
+    renderChips();
+    document.getElementById('fRole').value = 'Educator / School';
+    showToast(`Added "${track}" — scroll down to send`);
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+/* ==========================================================================
+   SECTION 4 · LET'S PLAY! LUNCHTIME CHALLENGE MINI-GAME
+   ========================================================================== */
+const WALLET_MAX = 10.00;
+const basket = new Map();
+let payMethod = 'EZ-Link / Card';
+
+const walletLeft = document.getElementById('walletLeft');
+const walletSpent = document.getElementById('walletSpent');
+const budgetFill = document.getElementById('budgetFill');
+const basketList = document.getElementById('basketList');
+const gameFeedback = document.getElementById('gameFeedback');
+
+function renderGame() {
+  let spent = 0;
+  basket.forEach(item => { spent += item.price; });
+  const left = WALLET_MAX - spent;
+
+  walletSpent.textContent = '$' + spent.toFixed(2);
+  walletLeft.textContent = (left < 0 ? '-$' + Math.abs(left).toFixed(2) : '$' + left.toFixed(2));
+
+  const pct = Math.min(100, (spent / WALLET_MAX) * 100);
+  budgetFill.style.width = pct + '%';
+  budgetFill.style.backgroundColor = left < 0 ? '#E85D4A' : (left >= 2 ? '#F5B731' : '#2D8BD6');
+
+  if (basket.size === 0) {
+    basketList.innerHTML = '<li style="color:var(--forest-muted);border:none;">Tap items on the left to add them to your lunch tray.</li>';
+  } else {
+    basketList.innerHTML = [...basket.values()].map(i =>
+      `<li><span>${i.name}</span><span class="tabular">$${i.price.toFixed(2)}</span></li>`
+    ).join('');
+  }
+}
+
+document.querySelectorAll('.game-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.id;
+    if (basket.has(id)) {
+      basket.delete(id);
+      btn.classList.remove('selected');
+    } else {
+      basket.set(id, {
+        id,
+        name: btn.dataset.name,
+        price: parseFloat(btn.dataset.price),
+        type: btn.dataset.type
+      });
+      btn.classList.add('selected');
+    }
+    gameFeedback.classList.remove('success');
+    gameFeedback.textContent = 'Goal: Pick 1 Main + 1 Drink, and keep at least $2.00 saved!';
+    renderGame();
+  });
+});
+
+document.querySelectorAll('.pay-opt[data-pay]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.pay-opt[data-pay]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    payMethod = btn.dataset.pay;
+  });
+});
+
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  let spent = 0, hasMain = false, hasDrink = false;
+  basket.forEach(i => {
+    spent += i.price;
+    if (i.type === 'main') hasMain = true;
+    if (i.type === 'drink') hasDrink = true;
+  });
+  const left = WALLET_MAX - spent;
+
+  gameFeedback.classList.remove('success');
+  if (basket.size === 0) {
+    gameFeedback.textContent = 'Your tray is empty! Tap a main dish and a drink to start.';
+  } else if (left < 0) {
+    gameFeedback.textContent = `That is $${Math.abs(left).toFixed(2)} over your $10.00 wallet. Try removing one item so it fits comfortably.`;
+  } else if (!hasMain || !hasDrink) {
+    gameFeedback.textContent = 'Almost there! Make sure your tray has at least 1 Main dish and 1 Drink for a balanced lunch.';
+  } else if (left < 2) {
+    gameFeedback.textContent = `You stayed under $10.00, with $${left.toFixed(2)} left. Try swapping an item to save at least $2.00!`;
+  } else {
+    gameFeedback.classList.add('success');
+    gameFeedback.textContent = `Wise purchase! Paid $${spent.toFixed(2)} via ${payMethod} and saved $${left.toFixed(2)} toward your goal!`;
+    showToast(`Wise Purchase complete! Saved $${left.toFixed(2)}`);
+  }
+});
+
+document.getElementById('clearGameBtn').addEventListener('click', () => {
+  basket.clear();
+  document.querySelectorAll('.game-item').forEach(b => b.classList.remove('selected'));
+  gameFeedback.classList.remove('success');
+  gameFeedback.textContent = 'Goal: Pick 1 Main + 1 Drink, and keep at least $2.00 saved!';
+  renderGame();
+});
+
+/* ==========================================================================
+   SECTION 5 · LET'S APP! BUDDING PREVIEW & FAQ
+   ========================================================================== */
+initSeg('appSeg', btn => {
+  const isChild = btn.dataset.view === 'child';
+  document.getElementById('viewChild').classList.toggle('hidden', !isChild);
+  document.getElementById('viewCaregiver').classList.toggle('hidden', isChild);
+});
+
+let childBal = 18;
+const childBalanceEl = document.getElementById('childBalance');
+
+function bindChore(btn) {
+  btn.addEventListener('click', () => {
+    const reward = Number(btn.dataset.reward);
+    const done = btn.classList.toggle('done');
+    const box = btn.querySelector('.chore-box');
+    if (done) {
+      childBal += reward;
+      box.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="#FAF8F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      showToast(`Great job! +$${reward} added to Child Wallet`);
+    } else {
+      childBal = Math.max(0, childBal - reward);
+      box.innerHTML = '';
+    }
+    childBalanceEl.textContent = childBal.toFixed(2);
+  });
+}
+
+document.querySelectorAll('#choreList .chore-btn').forEach(bindChore);
+
+const limitSlider = document.getElementById('limitSlider');
+limitSlider.addEventListener('input', () => {
+  document.getElementById('limitVal').textContent = limitSlider.value;
+  document.getElementById('childLimitEcho').textContent = limitSlider.value;
+});
+
+document.getElementById('addTaskForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const title = document.getElementById('newTaskTitle').value.trim();
+  const reward = Math.max(1, Number(document.getElementById('newTaskReward').value));
+  if (!title) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'chore-btn pressable';
+  btn.dataset.reward = String(reward);
+  btn.innerHTML = `<span class="chore-left"><span class="chore-box"></span><span class="chore-label">${title}</span></span><span class="chore-reward tabular">+$${reward}</span>`;
+  bindChore(btn);
+  document.getElementById('choreList').appendChild(btn);
+
+  document.getElementById('newTaskTitle').value = '';
+  showToast(`Issued "${title}" (+$${reward}) to Child Wallet`);
+});
+
+/* FAQ Accordion */
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+});
+
+/* ==========================================================================
+   SECTION 7 · BOOKING FORM
+   ========================================================================== */
+document.getElementById('bookingForm').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+  showToast('Call request sent! We will be in touch soon.');
+});
+</script>
+</body>
+</html>

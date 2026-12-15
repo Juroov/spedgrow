@@ -1,0 +1,419 @@
+/* ==========================================================================
+   GAME ARCADE — GAME SWITCHER, SCENARIO PILLS & SHARED GAME UI STYLES
+   ========================================================================== */
+
+.arcade-main {
+  background-color: var(--bg-page, #faf9f5);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.arcade-switcher-bar {
+  background-color: var(--sg-linen, #f2ede4);
+  border-bottom: 1px solid var(--rule-light, rgba(19, 60, 43, 0.12));
+}
+
+.arcade-switcher-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.arcade-switcher-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--sg-forest, #133c2b);
+}
+
+.arcade-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.arcade-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.5rem 0.9rem;
+  border: var(--border-ink, 2px solid #112a20);
+  border-radius: var(--r-pill, 999px);
+  background-color: var(--sg-surface, #ffffff);
+  color: var(--sg-ink, #112a20);
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  box-shadow: var(--shadow-tactile-xs, 2px 2px 0 #112a20);
+}
+
+.arcade-tab:hover {
+  background-color: var(--sg-mint, #e8f5ee);
+  box-shadow: var(--shadow-tactile-sm, 3px 3px 0 #112a20);
+}
+
+.arcade-tab:active {
+  box-shadow: 1px 1px 0 var(--sg-ink, #112a20);
+}
+
+.arcade-tab[aria-pressed='true'] {
+  background-color: var(--sg-coin, #f5b731);
+  color: var(--sg-ink, #112a20);
+  box-shadow: var(--shadow-tactile-sm, 3px 3px 0 #112a20);
+}
+
+.arcade-tab-count {
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--r-pill, 999px);
+  background-color: var(--sg-paper, #faf8f4);
+  border: 1px solid var(--sg-ink, #112a20);
+  color: var(--sg-ink, #112a20);
+}
+
+/* ==========================================================================
+   SCENARIO / PACK / GOAL PILL BAR
+   ========================================================================== */
+.sg-scenario-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sg-scenario-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.45rem 0.85rem;
+  border: var(--border-ink, 2px solid #112a20);
+  border-radius: var(--r-pill, 999px);
+  background-color: var(--sg-surface, #ffffff);
+  color: var(--sg-ink, #112a20);
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-tactile-xs, 2px 2px 0 #112a20);
+}
+
+.sg-scenario-pill:hover {
+  background-color: var(--sg-mint, #e8f5ee);
+  box-shadow: var(--shadow-tactile-sm, 3px 3px 0 #112a20);
+}
+
+.sg-scenario-pill:active {
+  box-shadow: 1px 1px 0 var(--sg-ink, #112a20);
+}
+
+.sg-scenario-pill.is-selected {
+  background-color: var(--sg-forest, #133c2b);
+  color: var(--sg-paper, #faf8f4);
+}
+
+.sg-scenario-done-icon {
+  color: var(--sg-sprout, #147248);
+  flex-shrink: 0;
+}
+
+.sg-scenario-pill.is-selected .sg-scenario-done-icon {
+  color: var(--sg-coin, #f5b731);
+}
+
+.sg-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.sg-done-actions .mart-btn {
+  flex: 1 1 9rem;
+}
+
+/* ==========================================================================
+   GAME 2: NEEDS VS. WANTS SORTER
+   ========================================================================== */
+.nw-item-card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.95rem 1rem;
+  margin-bottom: 0.9rem;
+  border-radius: 16px;
+  background-color: var(--sg-linen, #f2ede4);
+  border: var(--border-ink, 2px solid #112a20);
+  box-shadow: var(--shadow-tactile-xs, 2px 2px 0 #112a20);
+}
+
+.nw-item-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 14px;
+  background-color: var(--sg-coin, #f5b731);
+  border: 2px solid var(--sg-ink, #112a20);
+  color: var(--sg-ink, #112a20);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nw-item-meta {
+  min-width: 0;
+}
+
+.nw-item-name {
+  margin: 0;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sg-ink, #112a20);
+  line-height: 1.25;
+}
+
+.nw-item-hint {
+  margin: 0.15rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sg-moss, #4b5b53);
+}
+
+.nw-category-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.nw-category-btn {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+}
+
+.nw-category-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nw-category-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.nw-category-sub {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sg-moss, #4b5b53);
+}
+
+.nw-category-btn.is-tried {
+  opacity: 0.72;
+  border: 2px dashed #5c7268;
+  background-color: #f3f4f2;
+  box-shadow: none;
+  transform: none;
+}
+
+.nw-category-btn.is-tried .nw-category-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--sg-ink, #112a20);
+}
+
+.nw-category-btn.is-chosen {
+  background-color: var(--sg-mint, #e8f5ee);
+  border-color: var(--sg-sprout, #147248);
+  box-shadow: 3px 3px 0 var(--sg-sprout, #147248);
+}
+
+.nw-next-btn {
+  margin-top: 0.8rem;
+}
+
+/* ==========================================================================
+   GAME 3: SAVINGS SPROUT GOAL
+   ========================================================================== */
+.sg-goal-box {
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.9rem;
+  border-radius: 14px;
+  background-color: var(--sg-mint, #e8f5ee);
+  border: var(--border-ink, 2px solid #112a20);
+}
+
+.sg-goal-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  color: var(--sg-ink, #112a20);
+}
+
+.sg-goal-note {
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 0.9rem;
+  color: var(--sg-forest, #133c2b);
+}
+
+.sg-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.sg-task-btn {
+  justify-content: space-between;
+  padding: 0.75rem 0.9rem;
+}
+
+.sg-task-btn.is-done {
+  background-color: var(--sg-mint, #e8f5ee);
+  border-color: var(--sg-sprout, #147248);
+  box-shadow: none;
+  transform: none;
+  opacity: 0.88;
+}
+
+.sg-task-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sg-task-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 10px;
+  background-color: var(--sg-linen, #f2ede4);
+  border: 1.5px solid var(--sg-ink, #112a20);
+  color: var(--sg-forest, #133c2b);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sg-task-btn.is-done .sg-task-icon {
+  background-color: var(--sg-sprout, #147248);
+  color: #ffffff;
+}
+
+.sg-task-text {
+  min-width: 0;
+}
+
+.sg-task-label {
+  display: block;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--sg-ink, #112a20);
+}
+
+.sg-task-note {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sg-moss, #4b5b53);
+}
+
+.sg-reward-pill {
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-pill, 999px);
+  background-color: var(--sg-coin, #f5b731);
+  border: 1.5px solid var(--sg-ink, #112a20);
+  color: var(--sg-ink, #112a20);
+  flex-shrink: 0;
+}
+
+.sg-bonus-block {
+  padding: 0.85rem;
+  border-radius: 16px;
+  background-color: var(--sg-linen, #f2ede4);
+  border: var(--border-ink, 2px solid #112a20);
+}
+
+.sg-bonus-prompt {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--sg-ink, #112a20);
+}
+
+.sg-bonus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sg-bonus-btn {
+  justify-content: space-between;
+}
+
+.sg-bonus-btn.is-tried {
+  opacity: 0.72;
+  border: 2px dashed #5c7268;
+  background-color: #f3f4f2;
+  box-shadow: none;
+  transform: none;
+}
+
+.sg-bonus-btn.is-tried .sg-bonus-label {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--sg-ink, #112a20);
+}
+
+.sg-bonus-btn.is-chosen {
+  background-color: var(--sg-mint, #e8f5ee);
+  border-color: var(--sg-sprout, #147248);
+  box-shadow: 3px 3px 0 var(--sg-sprout, #147248);
+}
+
+@media (min-width: 24rem) {
+  .nw-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .arcade-switcher-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .arcade-tab {
+    flex: 1 1 auto;
+  }
+}

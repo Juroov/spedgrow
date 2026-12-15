@@ -11,20 +11,25 @@ Before creating, refactoring, or reviewing application code, tests, or styles, r
 ---
 
 ## 1. Non-Negotiable Guardrails (Violating Any Loses Points)
-- **No punitive mechanics:** NEVER add countdown timers, lives/hearts, streaks, or coin deductions for non-ideal choices.
-- **Calm, guiding language only:** NEVER use harsh words anywhere in UI text, config strings, or ARIA announcements (`"Wrong"`, `"Failed"`, `"Incorrect"`, `"Mistake"`, `"Lose"`). Frame guidance around financial reasoning (need vs. want, earned vs. spent, saving habit).
+- **No punitive mechanics:** NEVER add countdown timers, `setTimeout`/`setInterval` used for game pressure, lives/hearts, streaks, or coin deductions for non-ideal choices.
+- **Calm, guiding language only:** NEVER use harsh words anywhere in UI text, config strings, or ARIA announcements (`"wrong"`, `"failed"`, `"fail"`, `"incorrect"`, `"mistake"`, `"lose"`, `"lost"`, `"penalty"`, `"bad"`, `"stupid"`). Frame guidance around financial reasoning (need vs. want, earned vs. spent, saving habit).
 - **100% data-driven content (`src/gameConfig.ts`):**
   - Keep the exact core interfaces `ChoiceOption`, `GameRound`, and `GameConfig` (extra fields allowed only on `GameConfig`).
   - Export `validateConfig(config): string[]` (empty array = valid).
   - Never hard-code prompts, option labels, answer IDs, or feedback strings inside UI components.
   - Never display `coinDelta` on choice buttons before a choice is made; deltas appear only in the completion transaction history.
 - **Pure reducer factory (`src/gameReducer.ts`):**
-  - Zero React/DOM imports, zero side effects, zero `Date` or `Math.random`.
+  - Zero React/DOM imports, zero side effects, zero `Date`, `Math.random`, or `localStorage`, and zero array/object mutation (use spreads and new arrays).
   - Export `createInitialState(config)` and `createGameReducer(config)` using a `switch` with an exhaustive `never` check.
   - Picking a non-ideal option NEVER changes `walletBalance` or `transactions`.
   - `walletBalance` NEVER drops below `0`; log the **applied (clamped)** delta (`Math.max(0, balance + delta) - balance`) so transactions always sum to `finalBalance - startingBalance`.
   - Return the **exact same `state` reference** (`prevState`) whenever an action guard is violated.
-- **Zero console noise:** No console errors, React `key` warnings, or Testing Library `act()` warnings.
+- **Strict TypeScript & runtime hygiene:**
+  - Keep `"strict": true` enabled; NEVER use `any` (`: any`, `<any>`, `as any`) or `// @ts-ignore`.
+  - Zero console noise: no `console.log`, `console.error`, `console.warn`, React `key` warnings, or Testing Library `act()` warnings in `src/` or test output.
+- **Styling & dependency scope:**
+  - Plain CSS: `src/global.css` holds the SpedGrow Brandbook 3-layer design tokens, accessibility modes (`lexend-mode`, `calm-mode`), and shared shell/library styles alongside component stylesheets (`src/WalletChoiceGame.css`, `src/components/Shell.css`), with no CSS-in-JS and no unused Vite template CSS (`src/App.css`).
+  - Approved integrations: `react-icons`, `sileo`, `lenis`, and `driver.js` are approved user-requested integrations alongside React 18, TypeScript, Vite, Vitest, and Testing Library; `three` and `@types/three` are retained in `package.json` for upcoming user integrations and should not be imported unless requested. All core guardrails above remain mandatory.
 
 ---
 
@@ -51,8 +56,9 @@ Whenever `src/` files are created or modified, run and pass all of the following
 
 1. **Type-check & production build:** `npm run build` (`tsc --noEmit && vite build` exits `0`).
 2. **Automated test suite:** `npm test` (once tests exist, all 3 data-driven tests in `src/gameReducer.test.ts` and `src/WalletChoiceGame.test.tsx` must pass with zero console warnings).
-3. **Harsh-wording audit:** Search `src/` case-insensitively for `wrong|fail|incorrect|mistake|lose` and verify zero matches in user-facing UI/config strings (only the spec-mandated `wrongFeedback` property identifier is allowed).
-4. **Self-review checklist (`guide.md` §11):**
+3. **Harsh-wording audit:** Search `src/` case-insensitively for `wrong|failed|fail|incorrect|mistake|lose|lost|penalty|bad|stupid` (excluding tests) and verify zero matches in user-facing UI/config strings (only the spec-mandated `wrongFeedback` property identifier is allowed).
+4. **Console & TypeScript hygiene audit:** Search `src/` for `console\.`, `@ts-ignore`, `: any`, `<any>`, and `as any` and verify zero matches.
+5. **Self-review checklist (`guide.md` §11):**
    - Editing `gameConfig.ts` (labels, deltas, round count) updates the app with zero JSX changes.
    - No hardcoded content strings/IDs in `WalletChoiceGame.tsx`; `gameReducer.ts` has no React imports.
    - Keyboard-only playthrough (`Tab`, `Enter`, `Space`) works end-to-end without dropping focus to `<body>`.

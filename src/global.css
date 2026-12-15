@@ -1,0 +1,518 @@
+/* ==========================================================================
+   SPEDGROW BRANDBOOK — 3-LAYER DESIGN TOKEN ARCHITECTURE
+   Layer 1: Primitives (--sg-*, hairlines, shadows, radii, fonts, easings)
+   Layer 2: Semantic tokens (surfaces, text, accents, borders, feedback)
+   Layer 3: Component tokens & shared global/accessibility/library styles
+   ========================================================================== */
+
+:root {
+  /* --- Layer 1: Brandbook Primitives --- */
+  --sg-paper: #FAF8F4;
+  --sg-canvas: #FAF9F5;
+  --sg-linen: #F2EDE4;
+  --sg-surface: #FFFFFF;
+  --sg-forest: #133C2B;
+  --sg-ink: #112A20;
+  --sg-meadow: #2D7D58;
+  --sg-sprout: #147248;
+  --sg-sprout-hover: #0F5B39;
+  --sg-mint: #E8F5EE;
+  --sg-forest-muted: #D6E4DC;
+  --sg-moss: #4B5B53;
+  --sg-coin: #F5B731;
+  --sg-coin-hover: #E5A620;
+  --sg-sky: #2A85E5;
+  --sg-coral: #E85D4A;
+  --sg-focus: #1a56db;
+  --sg-amber-bg: #FEF6E0;
+  --sg-amber-border: #B87B0A;
+  --sg-info-bg: #EAF3FC;
+  --sg-info-border: #1A56DB;
+
+  /* Hairlines */
+  --rule-light: rgba(19, 60, 43, 0.12);
+  --rule-strong: rgba(19, 60, 43, 0.24);
+  --rule-dark: rgba(250, 248, 244, 0.16);
+
+  /* Specular Highlight, Layered Shadows & Neo-Tactile Hard Offset Shadows */
+  --specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-xs: 0 1px 2px rgba(17, 42, 32, 0.04), 0 2px 6px rgba(17, 42, 32, 0.03);
+  --shadow-sm: 0 2px 4px rgba(17, 42, 32, 0.04), 0 8px 20px rgba(17, 42, 32, 0.06);
+  --shadow-md: 0 4px 10px rgba(17, 42, 32, 0.05), 0 18px 40px rgba(17, 42, 32, 0.09);
+  --shadow-tactile-xs: 2px 2px 0 var(--sg-ink);
+  --shadow-tactile-sm: 3px 3px 0 var(--sg-ink);
+  --shadow-tactile-md: 4px 4px 0 var(--sg-ink);
+  --shadow-tactile-lg: 6px 6px 0 var(--sg-ink);
+  --border-ink: 2px solid var(--sg-ink);
+
+  /* Concentric Radii (Outer 28px = Inner 20px + 8px padding) */
+  --r-outer: 28px;
+  --r-inner: 20px;
+  --r-sm: 14px;
+  --r-pill: 999px;
+
+  /* Typography */
+  --font-display: 'Fredoka', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-lexend: 'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Emil Kowalski Signature Motion Curves */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* --- Layer 2: Semantic Tokens --- */
+  --bg-page: var(--sg-canvas);
+  --bg-paper: var(--sg-paper);
+  --bg-band: var(--sg-linen);
+  --bg-surface: var(--sg-surface);
+  --bg-subtle: var(--sg-mint);
+  --bg-footer: var(--sg-forest);
+
+  --text-primary: var(--sg-ink);
+  --text-brand: var(--sg-forest);
+  --text-muted: var(--sg-moss);
+  --text-on-dark: var(--sg-paper);
+
+  --accent-primary: var(--sg-sprout);
+  --accent-primary-hover: var(--sg-sprout-hover);
+  --accent-meadow: var(--sg-meadow);
+  --accent-coin: var(--sg-coin);
+  --accent-coin-hover: var(--sg-coin-hover);
+  --accent-sky: var(--sg-sky);
+  --accent-coral: var(--sg-coral);
+
+  --border-subtle: var(--rule-light);
+  --border-strong: var(--rule-strong);
+  --border-muted: var(--sg-forest-muted);
+  --focus-ring: var(--sg-focus);
+
+  --feedback-guidance-bg: var(--sg-amber-bg);
+  --feedback-guidance-border: var(--sg-amber-border);
+  --feedback-info-bg: var(--sg-info-bg);
+  --feedback-info-border: var(--sg-info-border);
+  --feedback-success-bg: var(--sg-mint);
+  --feedback-success-border: var(--sg-sprout);
+
+  /* --- Layer 3: Component Tokens --- */
+  --card-radius: var(--r-inner);
+  --shell-radius: var(--r-outer);
+  --btn-radius: var(--r-sm);
+  --pill-radius: var(--r-pill);
+  --btn-min-size: 48px;
+  --topbar-height: 68px;
+  --scroll-progress-height: 3.5px;
+
+  --popover-bg: var(--bg-surface);
+  --popover-ink: var(--text-primary);
+  --popover-border: var(--border-muted);
+
+  --toast-bg: var(--bg-surface);
+  --toast-ink: var(--text-primary);
+  --toast-muted: var(--text-muted);
+}
+
+/* ==========================================================================
+   BASE RESET & FLUID 320px-SAFE LAYOUT
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 84px;
+  min-height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.calm-mode) {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--text-brand);
+  letter-spacing: -0.01em;
+}
+
+:focus {
+  scroll-margin-top: 84px;
+}
+
+:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SKIP LINK (KEYBOARD NAVIGATION)
+   ========================================================================== */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 12px;
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--btn-min-size);
+  min-height: var(--btn-min-size);
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--pill-radius);
+  background-color: var(--sg-forest);
+  color: var(--sg-paper);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ==========================================================================
+   TACTILE PRESS FEEDBACK (EMIL KOWALSKI SPRING/EXPO CRAFT)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.calm-mode) .pressable {
+    transition:
+      transform 0.16s var(--ease-out-expo),
+      background-color 0.18s var(--ease-ios),
+      border-color 0.18s var(--ease-ios),
+      box-shadow 0.18s var(--ease-out-expo),
+      color 0.18s var(--ease-ios);
+  }
+
+  html:not(.calm-mode) .pressable:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+  }
+
+  html:not(.calm-mode) .pressable:active:not(:disabled) {
+    transform: translate(2px, 2px);
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MODES: LEXEND & CALM MODE
+   ========================================================================== */
+html.lexend-mode body,
+html.lexend-mode h1,
+html.lexend-mode h2,
+html.lexend-mode h3,
+html.lexend-mode h4,
+html.lexend-mode p,
+html.lexend-mode li,
+html.lexend-mode a,
+html.lexend-mode button,
+html.lexend-mode input,
+html.lexend-mode select,
+html.lexend-mode textarea,
+html.lexend-mode label,
+html.lexend-mode span {
+  font-family: var(--font-lexend);
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+}
+
+html.calm-mode,
+html.calm-mode *,
+html.calm-mode *::before,
+html.calm-mode *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   SCROLL PROGRESS BAR & REVEAL ANIMATIONS
+   ========================================================================== */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: var(--scroll-progress-height);
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--sg-sprout),
+    var(--sg-coin),
+    var(--sg-coral),
+    var(--sg-sky)
+  );
+  z-index: 1000;
+  border-radius: 0 4px 4px 0;
+  pointer-events: none;
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.calm-mode) .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.45s var(--ease-out-expo),
+      transform 0.45s var(--ease-out-expo);
+  }
+
+  html:not(.calm-mode) .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   DRIVER.JS — SPEDGROW GUIDED TOUR POPOVER OVERRIDES
+   ========================================================================== */
+.driver-popover.spedgrow-tour-popover {
+  background-color: var(--popover-bg);
+  color: var(--popover-ink);
+  border: var(--border-ink);
+  border-radius: 18px;
+  box-shadow: var(--shadow-tactile-lg);
+  padding: 1.25rem;
+  min-width: 240px;
+  max-width: min(380px, calc(100vw - 24px));
+  font-family: var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-brand);
+  padding-right: 52px;
+  margin: 0;
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-description {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+  margin-top: 0.5rem;
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-close-btn {
+  min-width: var(--btn-min-size);
+  min-height: var(--btn-min-size);
+  width: var(--btn-min-size);
+  height: var(--btn-min-size);
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--btn-radius);
+  color: var(--text-brand);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-close-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-close-btn:focus-visible,
+.driver-popover.spedgrow-tour-popover .driver-popover-footer-btn:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-footer {
+  margin-top: 1rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-progress-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-navigation-btns {
+  gap: 0.5rem;
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-footer-btn {
+  min-width: var(--btn-min-size);
+  min-height: var(--btn-min-size);
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  border: var(--border-ink);
+  background-color: var(--bg-surface);
+  color: var(--sg-ink);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-shadow: none;
+  box-shadow: var(--shadow-tactile-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-footer-btn:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--sg-ink);
+  box-shadow: var(--shadow-tactile-md);
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-footer-btn:active {
+  box-shadow: 1px 1px 0 var(--sg-ink);
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-next-btn {
+  background-color: var(--sg-coin);
+  border-color: var(--sg-ink);
+  color: var(--sg-ink);
+  font-weight: 700;
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-next-btn:hover {
+  background-color: #ffd05b;
+  border-color: var(--sg-ink);
+  color: var(--sg-ink);
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-arrow-side-left {
+  border-left-color: var(--popover-bg);
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-arrow-side-right {
+  border-right-color: var(--popover-bg);
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-arrow-side-top {
+  border-top-color: var(--popover-bg);
+}
+
+.driver-popover.spedgrow-tour-popover .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--popover-bg);
+}
+
+/* ==========================================================================
+   SILEO — SPEDGROW TOAST POLISH (WCAG AA CONTRAST & CALM MODE SAFE)
+   ========================================================================== */
+[data-sileo-viewport] {
+  z-index: 900;
+  --sileo-width: min(340px, calc(100vw - 1.5rem));
+}
+
+[data-sileo-toast] {
+  font-family: var(--font-body);
+}
+
+[data-sileo-toast]:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
+[data-sileo-title] {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-transform: none;
+}
+
+[data-sileo-viewport][data-theme='light'] [data-sileo-title],
+[data-sileo-viewport]:not([data-theme='dark']) [data-sileo-title] {
+  color: var(--sg-ink);
+}
+
+[data-sileo-viewport][data-theme='light'] [data-sileo-description],
+[data-sileo-viewport]:not([data-theme='dark']) [data-sileo-description] {
+  color: var(--sg-ink);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+[data-sileo-viewport][data-theme='dark'] [data-sileo-description] {
+  color: var(--sg-paper);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+[data-sileo-badge][data-state='success'],
+[data-sileo-title][data-state='success'] {
+  --_c: var(--sg-sprout);
+}
+
+[data-sileo-badge][data-state='warning'],
+[data-sileo-title][data-state='warning'] {
+  --_c: var(--sg-amber-border);
+}
+
+[data-sileo-badge][data-state='info'],
+[data-sileo-title][data-state='info'] {
+  --_c: var(--sg-info-border);
+}
+
+html.calm-mode [data-sileo-viewport],
+html.calm-mode [data-sileo-viewport] *,
+html.calm-mode [data-sileo-viewport] *::before,
+html.calm-mode [data-sileo-viewport] *::after {
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+}
