@@ -14,6 +14,8 @@ function focusMainHeading(): void {
     return;
   }
   const target =
+    document.getElementById('round-prompt') ??
+    document.getElementById('completion-heading') ??
     document.getElementById('mart-prompt') ??
     document.getElementById('mart-done-heading') ??
     document.getElementById('needs-prompt') ??
@@ -34,34 +36,7 @@ function AppShell({ calmMode, onToggleCalmMode }: AppShellProps) {
   const tourRef = useRef<Driver | null>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
-
-    let cancelled = false;
-    const rafId = window.requestAnimationFrame(() => {
-      if (cancelled) {
-        return;
-      }
-      tourRef.current?.destroy();
-      const instance = createWalletTour({
-        calmMode: false,
-        onCompleteOrDismiss: () => {
-          if (!cancelled) {
-            focusMainHeading();
-          }
-        },
-      });
-      tourRef.current = instance;
-      const steps = instance.getConfig().steps ?? [];
-      if (steps.length > 0) {
-        instance.drive(0);
-      }
-    });
-
     return () => {
-      cancelled = true;
-      window.cancelAnimationFrame(rafId);
       tourRef.current?.destroy();
       tourRef.current = null;
     };

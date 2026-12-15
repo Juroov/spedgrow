@@ -14,14 +14,15 @@ const TOUR_STEPS: readonly DriveStep[] = [
   {
     popover: {
       title: 'Welcome!',
-      description: 'Play 3 calm money games. No timers or coin deductions.',
+      description: 'Play calm money games. No timers or coin deductions.',
     },
   },
   {
     element: '#tour-game-switcher',
     popover: {
       title: 'Switch Games',
-      description: 'Pick Mart, Needs / Wants, or Savings anytime.',
+      description:
+        'Pick Smart Wallet, Mart, Needs / Wants, or Savings anytime.',
       side: 'bottom',
       align: 'center',
     },
@@ -36,11 +37,29 @@ const TOUR_STEPS: readonly DriveStep[] = [
     },
   },
   {
+    element: '#tour-wallet-summary',
+    popover: {
+      title: 'Wallet & Steps',
+      description: 'Track your coins and progress as you play.',
+      side: 'bottom',
+      align: 'center',
+    },
+  },
+  {
     element: '#tour-game-summary',
     popover: {
       title: 'Wallet & Steps',
       description: 'Track your coins and step dots as you play.',
       side: 'bottom',
+      align: 'center',
+    },
+  },
+  {
+    element: '#tour-choices',
+    popover: {
+      title: 'Choices',
+      description: 'Pick an option to earn coins or learn with calm tips.',
+      side: 'top',
       align: 'center',
     },
   },
@@ -54,10 +73,28 @@ const TOUR_STEPS: readonly DriveStep[] = [
     },
   },
   {
+    element: '#tour-feedback',
+    popover: {
+      title: 'Helpful Hints',
+      description: 'Calm tips and celebrations appear in this box.',
+      side: 'top',
+      align: 'center',
+    },
+  },
+  {
     element: '#tour-game-feedback',
     popover: {
       title: 'Helpful Hints',
       description: 'Calm tips and celebrations appear in this box.',
+      side: 'top',
+      align: 'center',
+    },
+  },
+  {
+    element: '#tour-controls',
+    popover: {
+      title: 'Controls',
+      description: 'Repeat instructions or start fresh anytime.',
       side: 'top',
       align: 'center',
     },

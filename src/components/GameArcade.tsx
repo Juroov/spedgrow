@@ -3,14 +3,17 @@ import {
   LuPiggyBank,
   LuScale,
   LuShoppingBasket,
+  LuWallet,
 } from 'react-icons/lu';
+import { gameConfig } from '../gameConfig';
 import { notifyModeChange } from '../lib/toast';
+import { WalletChoiceGame } from '../WalletChoiceGame';
 import { MartTripGame } from './MartTripGame';
 import { NeedsWantsGame } from './NeedsWantsGame';
 import { SavingsPlannerGame } from './SavingsPlannerGame';
 import './GameArcade.css';
 
-export type ArcadeGameId = 'mart' | 'needs-wants' | 'savings';
+export type ArcadeGameId = 'wallet' | 'mart' | 'needs-wants' | 'savings';
 
 interface ArcadeGameMeta {
   id: ArcadeGameId;
@@ -21,6 +24,13 @@ interface ArcadeGameMeta {
 }
 
 const ARCADE_GAMES: readonly ArcadeGameMeta[] = [
+  {
+    id: 'wallet',
+    label: 'Smart Wallet',
+    countLabel: String(gameConfig.rounds.length),
+    description: 'Make everyday smart wallet choices.',
+    icon: <LuWallet aria-hidden="true" size={18} />,
+  },
   {
     id: 'mart',
     label: 'Mart',
@@ -45,7 +55,7 @@ const ARCADE_GAMES: readonly ArcadeGameMeta[] = [
 ];
 
 export function GameArcade() {
-  const [activeGame, setActiveGame] = useState<ArcadeGameId>('mart');
+  const [activeGame, setActiveGame] = useState<ArcadeGameId>('wallet');
 
   const handleSelectGame = (game: ArcadeGameMeta) => {
     if (game.id === activeGame) {
@@ -56,7 +66,7 @@ export function GameArcade() {
   };
 
   return (
-    <main id="wallet-game-main" className="arcade-main">
+    <div className="arcade-main">
       <div className="arcade-switcher-bar">
         <div className="arcade-switcher-inner">
           <div
@@ -71,7 +81,9 @@ export function GameArcade() {
                 <button
                   key={game.id}
                   type="button"
-                  aria-label={`${game.label}, ${game.countLabel} games`}
+                  aria-label={`${game.label}, ${game.countLabel} ${
+                    game.id === 'wallet' ? 'rounds' : 'games'
+                  }`}
                   aria-pressed={isSelected}
                   className="arcade-tab pressable"
                   onClick={() => handleSelectGame(game)}
@@ -88,11 +100,17 @@ export function GameArcade() {
         </div>
       </div>
 
-      <div key={activeGame} className="sg-stage-enter">
-        {activeGame === 'mart' && <MartTripGame />}
-        {activeGame === 'needs-wants' && <NeedsWantsGame />}
-        {activeGame === 'savings' && <SavingsPlannerGame />}
-      </div>
-    </main>
+      {activeGame === 'wallet' ? (
+        <div key="wallet" className="sg-stage-enter">
+          <WalletChoiceGame />
+        </div>
+      ) : (
+        <main id="wallet-game-main" key={activeGame} className="sg-stage-enter">
+          {activeGame === 'mart' && <MartTripGame />}
+          {activeGame === 'needs-wants' && <NeedsWantsGame />}
+          {activeGame === 'savings' && <SavingsPlannerGame />}
+        </main>
+      )}
+    </div>
   );
 }
